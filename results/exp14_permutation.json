@@ -1,0 +1,52 @@
+{
+  "ndd_4class": {
+    "tag": "ndd_4class",
+    "observed_record_acc": 0.9208198664081018,
+    "n_perm": 200,
+    "n_windows": 1364,
+    "n_subjects": 64,
+    "model": "rf",
+    "unrestricted": {
+      "null_mean": 0.2884099870717518,
+      "null_sd": 0.013279717872753529,
+      "null_q95": 0.31016779788838605,
+      "null_max": 0.3210811247575953,
+      "p_value": 0.004975124378109453,
+      "significant": true
+    },
+    "restricted": {
+      "null_mean": 0.9133536549235078,
+      "null_sd": 0.010388272592367336,
+      "null_q95": 0.9288950387847447,
+      "null_max": 0.9391214177978883,
+      "p_value": 0.22388059701492538,
+      "significant": false
+    },
+    "seconds": 1357.1
+  },
+  "pdb_pd_vs_ctrl": {
+    "tag": "pdb_pd_vs_ctrl",
+    "observed_record_acc": 0.9854860193569872,
+    "n_perm": 200,
+    "n_windows": 6821,
+    "n_subjects": 165,
+    "model": "rf",
+    "unrestricted": {
+      "null_mean": 0.5369788603869248,
+      "null_sd": 0.006245716134016901,
+      "null_q95": 0.546409853587273,
+      "null_max": 0.5550529040851621,
+      "p_value": 0.004975124378109453,
+      "significant": true
+    },
+    "restricted": {
+      "null_mean": 0.9929907791133599,
+      "null_sd": 0.004058516843534561,
+      "null_q95": 0.9982405766276734,
+      "null_max": 0.998827086891603,
+      "p_value": 1.0,
+      "significant": false
+    },
+    "seconds": 4510.3
+  }
+}

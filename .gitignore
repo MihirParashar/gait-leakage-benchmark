@@ -1,0 +1,21 @@
+# raw data (fetch with scripts/download_*.py)
+data/raw/*
+!data/raw/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# intermediate outputs
+results/logs/
+results/exp18_oof/
+*.tmp
+
+# paper build outputs (python paper/build.py)
+paper/build_proc/
+paper/extended/
+paper/leakage_camera_ready.tex
+paper/leakage_camera_ready.pdf
+paper/source_upload.zip

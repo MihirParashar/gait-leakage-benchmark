@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\setlength{\tabcolsep}{5pt}
+\centering
+\small
+\caption{Window-level accuracy under record-wise (Rec) and subject-wise (Sub) cross-validation, with the leakage gap $\Delta=\text{Rec}-\text{Sub}$ (percentage points). Record-wise evaluation is optimistic for every model and every task. The gap is not monotone in model capacity, since on gaitpdb the RBF-SVM and MLP gaps exceed the random forest's, and we make no such claim: capacity governs how thoroughly a model exploits the identity channel, while what the channel makes available is $\tilde\rho\kappa$.}
+\label{tab:leakage}
+\begin{tabular}{lccccccccc}
+\toprule
+Model & \multicolumn{3}{c}{gaitndd 4-class} & \multicolumn{3}{c}{gaitndd ctrl/dis.} & \multicolumn{3}{c}{gaitpdb PD/ctrl} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & Rec & Sub & $\Delta$ & Rec & Sub & $\Delta$ & Rec & Sub & $\Delta$ \\
+\midrule
+Logistic reg. & 76.8 & 59.6 & 17.2 & 87.0 & 78.7 & 8.3 & 92.6 & 72.6 & 20.0 \\
+Linear SVM & 79.4 & 60.5 & 18.9 & 87.6 & 78.6 & 8.9 & 93.3 & 71.6 & 21.7 \\
+RBF SVM & 85.1 & 62.4 & 22.7 & 90.5 & 80.4 & 10.2 & 99.3 & 73.4 & 25.9 \\
+Random forest & 92.6 & 63.7 & 29.0 & 95.4 & 84.1 & 11.3 & 98.6 & 75.7 & 22.8 \\
+MLP & 83.3 & 62.1 & 21.2 & 90.1 & 81.9 & 8.2 & 99.1 & 74.4 & 24.7 \\
+\midrule
+Majority base & \multicolumn{3}{c}{32.6\%} & \multicolumn{3}{c}{72.9\%} & \multicolumn{3}{c}{58.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}

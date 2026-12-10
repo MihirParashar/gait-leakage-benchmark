@@ -1,0 +1,175 @@
+{
+  "gaitndd": [
+    {
+      "win": 120,
+      "windows_per_subject": 2.390625,
+      "n_windows": 153,
+      "logreg": {
+        "record": 0.7332043010752688,
+        "subject": 0.5332416911045943
+      },
+      "rf": {
+        "record": 0.8376344086021505,
+        "subject": 0.6726705767350929
+      }
+    },
+    {
+      "win": 80,
+      "windows_per_subject": 4.25,
+      "n_windows": 272,
+      "logreg": {
+        "record": 0.765979797979798,
+        "subject": 0.5619799661150208
+      },
+      "rf": {
+        "record": 0.9140202020202021,
+        "subject": 0.6743015858686167
+      }
+    },
+    {
+      "win": 50,
+      "windows_per_subject": 7.640625,
+      "n_windows": 489,
+      "logreg": {
+        "record": 0.7856764148958553,
+        "subject": 0.5926298339869422
+      },
+      "rf": {
+        "record": 0.9349968440984641,
+        "subject": 0.6850415575753951
+      }
+    },
+    {
+      "win": 30,
+      "windows_per_subject": 13.78125,
+      "n_windows": 882,
+      "logreg": {
+        "record": 0.7773510529019002,
+        "subject": 0.5998160799410844
+      },
+      "rf": {
+        "record": 0.925414740626605,
+        "subject": 0.6578138020944736
+      }
+    },
+    {
+      "win": 20,
+      "windows_per_subject": 21.3125,
+      "n_windows": 1364,
+      "logreg": {
+        "record": 0.7681776556776556,
+        "subject": 0.5963718221851593
+      },
+      "rf": {
+        "record": 0.9263887093298857,
+        "subject": 0.636826936746188
+      }
+    },
+    {
+      "win": 12,
+      "windows_per_subject": 36.53125,
+      "n_windows": 2338,
+      "logreg": {
+        "record": 0.746710591335859,
+        "subject": 0.5944842351444685
+      },
+      "rf": {
+        "record": 0.9150559124434929,
+        "subject": 0.6021234339226414
+      }
+    },
+    {
+      "win": 8,
+      "windows_per_subject": 55.578125,
+      "n_windows": 3557,
+      "logreg": {
+        "record": 0.7291539057191169,
+        "subject": 0.5634511333356049
+      },
+      "rf": {
+        "record": 0.8956449216959812,
+        "subject": 0.5898776733412086
+      }
+    }
+  ],
+  "gaitpdb": [
+    {
+      "win_s": 60,
+      "windows_per_subject": 1.8666666666666667,
+      "n_windows": 308,
+      "logreg": {
+        "record": 0.8880750925436276,
+        "subject": 0.7598889476467477
+      },
+      "rf": {
+        "record": 0.9367001586462189,
+        "subject": 0.7760708619777895
+      }
+    },
+    {
+      "win_s": 10,
+      "windows_per_subject": 20.096969696969698,
+      "n_windows": 3316,
+      "logreg": {
+        "record": 0.9445135746606335,
+        "subject": 0.7254021557202648
+      },
+      "rf": {
+        "record": 0.9885399062312599,
+        "subject": 0.7790645521052487
+      }
+    },
+    {
+      "win_s": 5,
+      "windows_per_subject": 40.81212121212121,
+      "n_windows": 6734,
+      "logreg": {
+        "record": 0.9241912300847958,
+        "subject": 0.7322472521072336
+      },
+      "rf": {
+        "record": 0.9854471606597016,
+        "subject": 0.7544978887075893
+      }
+    },
+    {
+      "win_s": 3,
+      "windows_per_subject": 48.63030303030303,
+      "n_windows": 8024,
+      "logreg": {
+        "record": 0.9024799760722804,
+        "subject": 0.7237172923327299
+      },
+      "rf": {
+        "record": 0.9720831876694558,
+        "subject": 0.7588800281637236
+      }
+    },
+    {
+      "win_s": 2,
+      "windows_per_subject": 49.54545454545455,
+      "n_windows": 8175,
+      "logreg": {
+        "record": 0.8872782874617735,
+        "subject": 0.7354842588508819
+      },
+      "rf": {
+        "record": 0.9650152905198777,
+        "subject": 0.7588211476686665
+      }
+    },
+    {
+      "win_s": 1,
+      "windows_per_subject": 50.0,
+      "n_windows": 8250,
+      "logreg": {
+        "record": 0.8506060606060606,
+        "subject": 0.712121212121212
+      },
+      "rf": {
+        "record": 0.9517575757575758,
+        "subject": 0.7326666666666666
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Subject-disjoint (LOSO) reference performance, at the subject level (majority vote over each subject's windows, the rule used for every subject-level number in this paper). Accuracy, macro-$F_1$ and AUC for the logistic-regression and random-forest baselines; these are the numbers a deployed screen would face. Per-class confusion matrices and the gaitpdb ROC and reliability curves appear in Figure~\ref{fig:honest}.}
+\label{tab:honest}
+\begin{tabular}{llccc}
+\toprule
+Task & Model & Acc. & macro-$F_1$ & AUC \\
+\midrule
+gaitndd 4-class & Logistic reg. & 62.5\% & 0.62 & 0.84 \\
+ & Random forest & 68.8\% & 0.68 & 0.87 \\
+\midrule
+gaitndd ctrl/dis. & Logistic reg. & 81.2\% & 0.75 & 0.92 \\
+ & Random forest & 85.9\% & 0.79 & 0.92 \\
+\midrule
+gaitpdb PD/ctrl & Logistic reg. & 72.7\% & 0.73 & 0.80 \\
+ & Random forest & 75.8\% & 0.75 & 0.85 \\
+\bottomrule
+\end{tabular}
+\end{table}

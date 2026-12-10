@@ -1,0 +1,426 @@
+% ============================================================================
+% TECHNICAL APPENDIX (extended version only; not part of the proceedings PDF)
+% ============================================================================
+\appendix
+\section*{Technical Appendix}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+
+\input{tables/table1leakage.tex}
+\input{tables/table5crossdomain.tex}
+\input{tables/table7literature.tex}
+
+\section{Proof of Proposition~\ref{prop:power}}\label{app:proof}
+Suppose $\rho=1$ and $\kappa=1$, so $y=\ell(s)$. The two families of joint laws are:
+\begin{itemize}\itemsep0pt
+\item[(A)] \emph{no task information}: $\ell(s)\sim\pi$ i.i.d.\ and
+$\ell \perp \{P_{x\mid s}\}_{s\in\mathcal{S}}$;
+\item[(B)] \emph{task information}: $\ell(s)=\varphi(P_{x\mid s})$ for a functional
+$\varphi$ shared by all subjects, and $P_{x\mid s}$ is identifiable from a subject's
+records (the assumption stated in Prop.~\ref{prop:power}).
+\end{itemize}
+Write $\pi_{\max}=\max_c \pi_c$.
+
+\paragraph{Record-wise accuracy is $1$ under both.} Since $\rho=1$ there is a measurable
+$g$ with $g(x)=s$ almost surely, and $y=\ell(s)$, so $\ell\circ g$ predicts $y$ from $x$
+with probability $1$. A record-wise protocol in which every subject has training records
+identifies $\ell$ on all of $\mathcal{S}$, so this predictor is realizable. The argument
+uses nothing about the relation between $\ell$ and $\{P_{x\mid s}\}$, so it holds in both
+families.
+
+\paragraph{Under (A), no algorithm beats the prior on an unseen subject.} Let $s^\star$
+be absent from the training data $\mathcal{D}$, generated from
+$\mathcal{S}\setminus\{s^\star\}$, and let $f(\cdot\,;\mathcal{D})$ be the output of any
+learning algorithm. In (A), $\ell(s^\star)\sim\pi$ is independent of $\{P_{x\mid s}\}$ and
+of the other subjects' labels, hence of $(\mathcal{D}, x^\star)$ with
+$x^\star\sim P_{x\mid s^\star}$. Writing $\hat y = f(x^\star;\mathcal{D})$,
+\[
+\Pr[\hat y = y^\star]
+= \mathbb{E}\big[\Pr[\ell(s^\star)=\hat y \mid \mathcal{D}, x^\star]\big]
+= \mathbb{E}\big[\pi_{\hat y}\big] \le \pi_{\max}.
+\]
+This is a statement about learning, quantified over algorithms; the Bayes rule of the
+joint law, which knows $\ell$, would also be perfect on $s^\star$. The subject-disjoint
+protocol is what withholds $\ell(s^\star)$ from the learner.
+
+\paragraph{Under (B), a subject-disjoint predictor can be perfect.} The map
+$P_{x\mid s}\mapsto\ell(s)$ is shared across subjects and estimable from the training
+subjects. By the identifiability assumption, a predictor that estimates
+$\hat P_{x\mid s^\star}$ from the test subject's records and applies $\varphi$ attains
+accuracy $1$ on $s^\star$.
+
+\paragraph{Conclusion.} Record-wise accuracy equals $1$ in both families, while
+subject-disjoint accuracy is at most $\pi_{\max}$ in (A) and can be $1$ in (B), so
+record-wise accuracy carries no information about which family generated the data.
+$\qed$
+
+\section{The audited reports in detail}\label{app:lit}
+Table~\ref{tab:lit} lists, for each paper, the reported figure and the sentence describing
+its split. \citet{nguyen2020entropy} report up to 99.7\% four-class under 10-fold CV over
+windowed data, and \citet{erdas2024qr} 84.7\% four-class under 10-fold CV over 15{,}092
+samples from 64 subjects. A four-class accuracy at or below our identity-only accuracy
+(\val{idonly_ndd4}), reported without a subject-disjoint protocol and with a comparable
+feature set and model class, cannot be distinguished from identity leakage. The 99.7\%
+of \citet{nguyen2020entropy} is \emph{above} that value, so by our own reasoning
+identity leakage alone does not account for it: either their representation
+re-identifies subjects better than ours, or a second channel is open (their windows
+overlap and are split across folds, temporal leakage in Appendix~\ref{app:taxonomy}). We
+cannot decide between these without their pipeline. For the gaitpdb rows, see
+Appendix~\ref{app:elmaachi}.
+
+\section{Leakage channels in repeated-measurement data}\label{app:taxonomy}
+\begin{itemize}\itemsep1pt
+\item \textbf{Subject (identity) leakage.} Records of one subject span train and test
+(this paper). Closed by subject-disjoint protocols.
+\item \textbf{Selection leakage.} Early stopping, checkpoint choice or hyperparameter
+search on the reported fold. Not closed by subject-disjoint splitting
+(\S\ref{sec:elmaachi}); closed by an inner split over training subjects.
+\item \textbf{Session, device or site leakage.} Records from one session, sensor or site
+span the split. Closed by grouping on that variable.
+\item \textbf{Temporal leakage.} Future records inform predictions about the past, for
+example overlapping windows split across folds. Closed by forward-chaining splits.
+\item \textbf{Preprocessing and normalization leakage.} A transform (feature selection,
+scaling, resampling) fit on train and test together. Closed by fitting inside the
+training fold.
+\item \textbf{Augmentation leakage.} Augmented copies of one record on both sides.
+\end{itemize}
+
+\section{Materials and methods}\label{app:methods}
+\paragraph{Statistics.} Per-fold CV scores are dependent, so we test gaps with the
+corrected resampled $t$-test of \citet{nadeau2003inference} and report the naive $p$ for
+contrast. For LOSO the subject is the sampling unit, and accuracy intervals are percentile
+bootstraps over subjects (10{,}000 resamples). For $\Lambda$ (Table~\ref{tab:oracle}) we
+keep each record's out-of-fold probe prediction from one CV run and resample subjects
+2{,}000 times; every record of a drawn subject enters with that subject's multiplicity,
+and $\tilde\rho$, $\kappa$ and $\pi_{\max}$ are recomputed on each resample without
+refitting (Appendix~\ref{app:probes}).
+\paragraph{gaitndd.} Stride-interval series from \val{nsubj_ndd} subjects (16 controls,
+15 PD, 20 HD, 13 ALS)~\citep{hausdorff2000}, about five minutes of walking each: left and
+right stride, swing and stance intervals (seconds and \% of stride) and double-support
+time, twelve channels per stride. Strides whose left or right stride interval deviates
+from the record median by more than four scaled median absolute deviations (turning
+artifacts) are discarded, identically for all groups.
+\paragraph{gaitpdb.} Vertical ground-reaction force from \val{nsubj_pdb} subjects (72
+controls, 93 PD) pooled from three studies~\citep{yogev2005,hausdorff2007,frenkeltoledo2005},
+eight sensors under each foot plus per-foot totals (18 channels) at \SI{100}{\hertz}
+during a self-paced walk of about two minutes. We use the standard self-paced walk
+(suffix \texttt{\_01}) and discard the first \SI{5}{\second}. Labels come from the file
+name.
+\paragraph{Windowing and features.} gaitndd: 20 strides, 50\% overlap; gaitpdb:
+\SI{5}{\second}, 50\% overlap; identical for every protocol. Per channel: mean, standard
+deviation, coefficient of variation, median, interquartile range, range, skewness,
+kurtosis and lag-1 autocorrelation, with left/right asymmetry indices for stride, swing
+and stance; for gaitpdb also the dominant gait-band frequency, its spectral power share
+and a stride-regularity index from each total-force channel. This gives \val{nfeat_ndd}
+features for gaitndd and \val{nfeat_pdb} for gaitpdb.
+\paragraph{Metrics.} Accuracy, macro-$F_1$ and one-vs-rest macro AUC. Window-level
+metrics are means with 95\% normal intervals across folds and repeats (5-fold CV repeated
+2 to 10 times); LOSO yields one prediction per subject.
+\paragraph{Re-identification probe.} We relabel each window with its subject and
+measure closed-set re-identification under a window split stratified on subject (each
+subject in train and test, as in the leaky protocol), overall and within each class.
+\paragraph{Compute.} Everything except the 1D-CNN (Appendix~\ref{app:cnn}) and the El
+Maachi reimplementation (Appendix~\ref{app:elmaachi}) runs on a desktop CPU. The original
+CNN runs used one RTX 2060; of the ten folds of the file-wise run of
+Appendix~\ref{app:elmaachi}, two were trained on a CPU and eight on the same RTX 2060.
+
+\input{tables/table2reid.tex}
+\input{tables/table3honest.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig3reid.pdf}
+\caption{Closed-set subject re-identification accuracy from a single gait window,
+overall and within each diagnostic class, versus chance (black ticks).}
+\label{fig:reid}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig4honest.pdf}
+\caption{Subject-disjoint (LOSO, subject-level) performance: confusion matrices for the
+gaitndd four-class and gaitpdb binary tasks, and the gaitpdb ROC and reliability
+curves.}
+\label{fig:honest}
+\end{figure}
+
+\section{The bound fold by fold}\label{app:bound}
+Folds are 5-fold, except 3-fold on voice, whose speakers contribute about six recordings
+each. The posterior variant of the identity-only classifier, which sums the probe's
+posterior mass over subjects sharing a modal label, tracks the modal-label rule
+(\val{idonlypost_ndd4} vs.\ \val{idonly_ndd4} on gaitndd). Re-running the classifier
+under the label-stratified record-wise split of \S\ref{sec:gap} changes its accuracy by
+at most \val{oracle_ls_maxdiff} points, and the bound still holds in \val{oracle_ls_holds}
+cases. Figure~\ref{fig:bound} plots every fold: the floor $\tilde\rho\kappa$ against the
+attained accuracy. Every point lies on or above $y=x$; the proposition concerns the
+population, so a single fold could fall below through sampling noise without
+contradicting it.
+
+The error decomposition of the identity-only classifier is in Appendix~\ref{app:probes}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig6bound.pdf}
+\caption{\textbf{Left:} every CV fold of every dataset, the floor $\tilde\rho\kappa$ (x)
+versus the accuracy of the identity-only classifier (y); open markers are the posterior
+variant. \textbf{Right:} the identity-only classifier against the best subject-disjoint
+model and the majority baseline (window-level).}
+\label{fig:bound}
+\end{figure}
+
+\section{El Maachi et al.: reimplementation and released code}\label{app:elmaachi}
+\input{tables/table10elmaachi.tex}
+\paragraph{Reimplementation (submitted).} We reimplemented the architecture of
+\citet{elmaachi2020convnet} from their Table~1: eighteen parallel 1D-convnet branches,
+one per force channel (conv8, conv16, pool, conv16, conv16, pool, flatten, FC100; SELU;
+dropout 0.5), concatenated into FC100, FC20 and one output. We follow their segmentation
+(one-second segments at \SI{100}{\hertz}, 50\% overlap, all 306 walk files, \val{em_nseg}
+segments) and their described optimizer (NAdam, learning rate $10^{-3}$, batch 800,
+early-stopping patience 10 with best-weight restoration, learning rate halved and the
+process repeated four times), with channel standardization from the training fold. The
+submitted arms differ in one respect each: \textbf{subject folds, selection on the
+held-out fold} (early stopping monitors the reported fold); \textbf{inner validation}
+(early stopping monitors whole subjects held out from the training fold);
+\textbf{record-wise} (segments split ignoring subject).
+
+\paragraph{What the released code does.} After the review period we read the official
+repository's \texttt{train.py}, \texttt{data\_utils.py}, \texttt{algo.py} and
+\texttt{results.py} as text, without running them. Two choices matter. (a) \emph{Folds
+over walk files.} \texttt{Data} collects every walk file, splits the list into control
+and PD files, shuffles each list, and \texttt{separate\_fold(i)} holds out, per class,
+files $[in, (i{+}1)n)$ with $n=\lfloor 0.1\cdot\#\text{files}\rfloor$; the remaining
+\val{cr_em_never} files are never held out. (b) \emph{Checkpoint selection on the
+held-out fold.} \texttt{train} uses a checkpoint on validation accuracy with the held-out
+fold as validation data, reloads the best weights, and the same fold is scored. We
+reimplemented (a) and (b) inside our reimplementation and changed nothing else, so the
+file-wise arm differs from the subject-fold arm only in how folds are formed. The
+released code differs from the paper's description in further details that we did not
+adopt, to keep the comparison to one factor: a single training round (the learning-rate
+loop returns after its first pass), early stopping on validation loss (patience 20,
+minimum change 0.01) alongside the accuracy checkpoint, RMSprop, a 50-unit ELU layer per
+branch with unpadded convolutions, and no input standardization.
+
+\paragraph{Results.} With file-wise folds, \val{cr_em_share} of the tested segments come
+from a subject with another walk in the training fold (\val{cr_em_share_range} over
+\val{cr_em_id_nseeds} fold shuffles). A label-free RF probe on per-channel summary
+statistics (mean, standard deviation, minimum and maximum of each channel) re-identifies
+those segments at \val{cr_em_reid_in}, and the identity-only classifier is right on
+\val{cr_em_io_in} of them and on \val{cr_em_io_out} of the segments whose subject is not
+in training (\val{cr_em_io_all} overall, \val{cr_em_io_range} across shuffles). On the
+in-training segments alone $\Lambda=\val{cr_em_lam_in}$ against their \val{cr_em_maj_in}
+majority rate; a $\Lambda$ that pools segments whose subject is absent from training (and
+for which the lookup $m$ is undefined) is not the quantity of Prop.~\ref{prop:gap}. The
+CNN reaches \val{cr_em_file_seg} segment accuracy with file-wise folds (pooled over tested
+segments; the mean over folds, the unit of their \texttt{results.py}, is
+\val{cr_em_file_foldmean}) against \val{em_faith_seg_ms} with subject-level folds and the
+same selection rule (the submitted runs, two seeds), a gain of \val{cr_em_gain_pts}
+points, or \val{cr_em_gap_share} of the distance from subject-level folds to the published
+98.7\%. A matched rerun with subject-level folds and the new implementation was stopped
+after \val{cr_em_partial_nfolds} of its 10 folds, when the shared GPU was needed for other
+work; its fold accuracies (\val{cr_em_partial_accs}) are in line with the
+submitted runs. Under file-wise folds its accuracy is
+\val{cr_em_file_acc_in} on segments whose subject is in training and
+\val{cr_em_file_acc_out} on the rest. The new runs use a grouped-convolution
+implementation of the same network (eighteen branches as one grouped convolution, weights
+initialized by copying an exp12 network built under the same seed; maximum output
+difference $4\times10^{-8}$ on random input).
+
+\section{Collection site as a grouping variable}\label{app:site}
+gaitpdb pools three studies (Ga, $n=47$ subjects; Ju, $n=54$; Si, $n=64$), identifiable
+from the record name.
+
+\paragraph{As an identity channel.} With $s=$ site the audit gives
+$\tilde\rho=\val{site_rho}$ but $\kappa=\val{site_kappa}$, equal to the majority rate
+\val{site_maj}: PD is the modal label at every site, so knowing the site is worth nothing
+beyond guessing, $\Lambda=\val{site_lam}$, and the audit does not fire. The median
+per-feature ICC(1) by site is \val{cr_icc_site} and the label ICC by site
+\val{cr_iccl_site} (Appendix~\ref{app:icc}).
+
+\paragraph{As covariate shift.} Table~\ref{tab:site} holds out each study in turn against
+a size-matched random subject split (the same number of test subjects drawn across all
+sites, 20 repeats), so the contrast isolates which subjects are held out rather than how
+many. The penalty is positive (the held-out site is harder) in
+\val{site_nfolds_penalized} of the three folds and is dominated by \val{site_worst}
+(+\val{site_worst_penalty} points); on Ju it is $-0.7$.
+
+\input{tables/table12site.tex}
+
+\section{The controlled $\kappa$ sweep}\label{app:kappa}
+For each $q'\in\{0, 0.1,\dots,1\}$ we relabel every window independently, keeping its
+subject's label with probability $q'$ and otherwise drawing a label uniformly, and repeat
+three times, giving \val{ks_ndd_npts} points per dataset. Features are never modified, so
+$\tilde\rho$ is constant ($\val{ks_ndd_rho}$ on gaitndd, $\val{ks_pdb_rho}$ on gaitpdb).
+At each point we measure $\kappa$, the identity-only accuracy, and the record-wise minus
+subject-wise gap of an RF trained on the relabeled data. Figure~\ref{fig:kappa} shows
+both. The left panel is a tightness check that holds almost by construction (mean
+absolute deviation from $\tilde\rho\kappa$: \val{ks_ndd_mae} points on gaitndd,
+\val{ks_pdb_mae} on gaitpdb). The right panel is the result: the RF's gap correlates with
+$\kappa$ at $r=\val{ks_ndd_corrkg}$ on gaitndd and $r=\val{ks_pdb_corrkg}$ on gaitpdb.
+The two controls of \S\ref{sec:kappa} (site grouping and HAR) vary $\kappa$ with the task
+intact.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig8kappa.pdf}
+\caption{The controlled $\kappa$ sweep. Features are never modified, so $\tilde\rho$ is
+constant; only $\kappa$ varies. \textbf{Left:} identity-only accuracy against the floor
+$\tilde\rho\kappa$ (near-tautological by construction). \textbf{Right:} the leakage gap
+of an RF trained on the relabeled data grows with $\kappa$ and vanishes as $\kappa$
+approaches chance, while subjects stay re-identifiable.}
+\label{fig:kappa}
+\end{figure}
+
+\section{The permutation baseline}\label{app:perm}
+We implement the identity-confounding permutation test of \citet{chaibubneto2019} under
+the record-wise protocol whose accuracy is in question (RF, 5-fold, label-stratified),
+refitting the model on each permuted label vector.
+\begin{itemize}\itemsep1pt
+\item \textbf{Unrestricted null.} Shuffle $y$ across all windows. This destroys both the
+disease signal and the identity-to-label map, so the null sits at chance.
+\item \textbf{Restricted null.} Permute the diagnosis among subjects, then give every
+window of a subject its new label. $\kappa$ is preserved and identity stays recoverable;
+only the association between signal and diagnosis is destroyed.
+\end{itemize}
+The one-sided $p$ is the share of null accuracies at or above the observed accuracy, with
+the $+1$ correction. Table~\ref{tab:perm} reports both nulls: 200 permutations for the
+gait tasks (original runs) and 100 for EEG and voice (added after review, same code).
+
+The unrestricted test calls every leaked score significant. The restricted test is not
+significant on either gait task (on gaitpdb the null, \val{perm_pdb_re_null}, exceeds the
+observed \val{perm_pdb_obs}), in agreement with $\Lambda$. On voice it is borderline
+($p=\val{cr_perm_voice_re_pfrac}$ with the 5-fold record-wise CV of the submitted code;
+with the 3-fold CV that every other voice analysis uses, \val{cr_perm_voice3_obs} against a
+null of \val{cr_perm_voice3_re_null}, $p=\val{cr_perm_voice3_re_p}$) while the interval for
+$\Lambda$ crosses zero. On EEG it is
+significant while $\Lambda>0$. The tests answer different questions. The restricted test
+asks whether one trained model beats what that model extracts from identity under
+permuted labels; the EEG RF does (it learned some disease signal, \val{eeg_besthon}
+subject-disjoint against a \val{eeg_maj} baseline). $\Lambda$ asks whether the protocol
+admits a winner without the task; on EEG it does (identity-only \val{eeg_idonly}). A
+model that uses identity weakly therefore passes the restricted test while its
+record-wise score remains inflated (\val{eeg_bestrec} record-wise against
+\val{eeg_besthon} subject-disjoint). The test also costs one cross-validated refit per
+permutation; $\Lambda$ needs none of the target model.
+
+\input{tables/table11permutation.tex}
+
+\section{Preprocessing of the UCI EEG data}\label{app:eeg}
+The corpus has 122 subjects (77 alcoholic, 45 control) with 64-channel scalp EEG at
+\SI{256}{\hertz}; each trial is one second recorded during a visual object-recognition
+task. We take up to 25 trials per subject, the same cap for every subject, and discard
+truncated or malformed trials. Every EEG result in this paper uses the cached feature
+file of our original run, which holds \val{eeg_nwin} trials from \val{eeg_nsubj}
+subjects: the archives of seven subjects (the \texttt{co3} series, six alcoholic and one
+control) are absent from it. Rebuilding the features from all 122 archives (\val{cr_eeg122_ntr} trials) changes no
+conclusion: the RF probe gives $\tilde\rho=\val{cr_eeg122_rho}$ and $\Lambda=\val{cr_eeg122_lam}$,
+the identity-only classifier \val{cr_eeg122_io}, the RF \val{cr_eeg122_rfrec} record-wise
+against \val{cr_eeg122_rfsub} subject-wise, and the restricted permutation test is again
+significant (\val{cr_eeg122_pobs} against a null of \val{cr_eeg122_pnull},
+$p=\val{cr_eeg122_pp}$). Features are the generic
+per-channel statistics used for gait: mean, standard deviation, skewness, kurtosis,
+peak-to-peak range, lag-1 autocorrelation and the relative power in five bands (delta,
+theta, alpha, beta, gamma) from a Welch periodogram, 704 features per trial. Undefined
+skewness and kurtosis on a dead channel are set to zero.
+
+\section{The 1D-CNN on raw signal}\label{app:cnn}
+Three 1D convolution blocks (32, 64, 64 channels; kernels 5, 5, 3; batch norm; ReLU;
+max-pooling after the first two), global average pooling, dropout 0.3 and a linear
+classifier, trained from scratch on each training fold with Adam ($10^{-3}$, weight
+decay $10^{-4}$), batch 64, for 60 epochs on gaitndd and 25 on gaitpdb, on raw windows
+standardized with training-fold statistics (gaitpdb decimated to \SI{50}{\hertz}). Both
+protocols use the same network, schedule and seed.
+
+\input{tables/table8cnn.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig7cnn.pdf}
+\caption{Left: the leakage gap survives end-to-end learning on the raw signal. Right: the
+subject-wise ceiling does not rise, so neither the gap nor the modest subject-wise
+performance is an artifact of hand-crafted features.}
+\label{fig:cnn}
+\end{figure}
+
+\section{Per-subject normalization}\label{app:mitigation}
+We compare raw features with per-subject $z$-scored features (each subject standardized
+with that subject's own windows, which uses no labels and is available at deployment) on
+$\rho$, the ILI, the identity-only accuracy and the gap of task-trained models. On gaitndd,
+$z$-scoring removes the between-subject component of each feature, such as a person's
+typical stride interval and its variability, and that is where the disease signal lies:
+removing what makes a person recognizable also removes what makes them diagnosable.
+
+\input{tables/table9mitigation.tex}
+
+\section{Inflation and windows per subject}\label{app:dose}
+As windows shorten and the number of windows per subject $n_s$ grows, the record-wise
+score stays high while the subject-wise score is flat or declines, so the gap widens
+(Figure~\ref{fig:dose}). More windows give a leaky split more chances to match a test
+window to the same subject in training.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig2dose.pdf}
+\caption{Accuracy versus windows per subject. Record-wise accuracy (red) stays high;
+subject-wise accuracy (blue) is flat or declines.}
+\label{fig:dose}
+\end{figure}
+
+\section{Sensor requirements of leakage-free screening}\label{app:frugal}
+Table~\ref{tab:frugal} and Figure~\ref{fig:frugal} show subject-wise PD-vs-control
+accuracy as the gaitpdb sensor set shrinks. A four-sensor layout (two per foot) matches
+the full array (\val{frug_four} vs.\ \val{frug_all}). With two sensors accuracy falls to
+\val{frug_two}, and with a single forefoot sensor to \val{frug_one}, near the
+\val{maj_pdb} majority rate.
+
+\input{tables/table4frugal.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{fig5frugal.pdf}
+\caption{Subject-wise PD-vs-control accuracy versus number of force sensors.}
+\label{fig:frugal}
+\end{figure}
+
+\section{Probe sweep, subject bootstrap and error decomposition}\label{app:probes}
+For every task we run ten probes under the subject-stratified record-wise CV of
+Table~\ref{tab:oracle} (same folds): $k$-NN with $k\in\{1,5,25\}$, logistic regression
+with $C\in\{0.01,1,100\}$, RF (200 trees) with depth 3, depth 10 and unlimited depth, and
+the MLP of our model set (two hidden layers, early stopping on 10\% of the training fold).
+Table~\ref{tab:probes} reports $\tilde\rho$ and $\Lambda$ per probe. A fit is flagged
+degenerate when its re-identification accuracy on its own training fold is below 0.5.
+Three fits are degenerate: $k$-NN with $k=25$ on voice ($k$ exceeds the four or so
+training recordings per speaker), the MLP on voice (training re-identification
+\val{cr_train_voice_mlp}), and the depth-3 RF on HAR. A degenerate fit can only lower
+$\tilde\rho$, so it can hide an alarm but cannot raise one. The bootstrap of Appendix~\ref{app:methods} gives each probe an
+interval; for the audit statistic, the max over all ten probes is taken again inside each
+resample (Table~\ref{tab:boot}), so the interval includes the probe selection.
+
+\input{tables/table13probes.tex}
+\input{tables/table16boot.tex}
+
+\paragraph{Error decomposition.} At $\kappa=1$ every test record carries its subject's
+modal label, so the identity-only classifier is right on every correctly re-identified
+record and on a share $q$ of the misidentified ones: its accuracy is exactly
+$\rho+(1-\rho)q$ with $\rho$ pooled over records. Table~\ref{tab:decomp} reports $q$; it
+sits near the majority rate, which is what a misidentification to a random other subject
+would give. This explains why the classifier exceeds $\tilde\rho\kappa$ by 9 to 11 points
+on EEG and voice but not on gait, where $\rho\approx1$.
+
+\input{tables/table15decomp.tex}
+
+\section{Variance components: per-feature ICC}\label{app:icc}
+Table~\ref{tab:icc} reports the one-way random-effects ICC(1) of every feature, grouped
+by subject (unbalanced form with $k_0=(N-\sum_s n_s^2/N)/(|\mathcal{S}|-1)$), its median
+over features, and the label ICC (mean ICC(1) of the one-vs-rest class indicators).
+Per-feature ICC understates what a classifier on the joint feature vector recovers.
+HAR has a median feature ICC of \val{cr_icc_har}, yet the RF probe re-identifies its
+subjects at \val{rho_har}; EEG has \val{cr_icc_eeg} and \val{rho_eegalc}. Part of HAR's
+low ICC is activity-driven variance, but within a single activity the median is still
+only \val{cr_icc_harwithin} (median over the six activities). Identity is spread across
+many features, none of which carries it alone,
+and $\tilde\rho$ is in accuracy units, so $\tilde\rho\kappa$ can be set against a
+reported accuracy.
+
+\input{tables/table14icc.tex}

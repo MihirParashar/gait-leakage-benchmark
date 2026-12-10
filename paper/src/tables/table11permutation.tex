@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Permutation tests of \citet{chaibubneto2019}} under the record-wise protocol (RF, 5-fold). The unrestricted null shuffles labels across windows; the restricted null permutes the diagnosis among subjects. Gait: 200 permutations (submitted runs); voice and EEG: 100 permutations with the same code. Accuracies are record-wise, window-level (\%). The restricted test and $\Lambda$ agree on gait; on voice the test is borderline and the $\Lambda$ interval crosses zero; they disagree on EEG, where the test is significant and $\Lambda>0$ (Appendix~\ref{app:perm}).}
+\label{tab:perm}
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{2}{c}{Unrestricted} & \multicolumn{2}{c}{Restricted} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Task & Observed & null & $p$ & null & $p$ & perms \\
+\midrule
+gaitndd 4-class & 92.1 & 28.8 & $<$.005 & 91.3 & 0.224 & 200 \\
+gaitpdb PD/ctrl & 98.5 & 53.7 & $<$.005 & 99.3 & 1.000 & 200 \\
+PD voice & 91.8 & 72.3 & $<$.010 & 86.9 & 0.050 & 100 \\
+UCI EEG & 83.1 & 60.7 & $<$.010 & 77.3 & $<$.010 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table*}

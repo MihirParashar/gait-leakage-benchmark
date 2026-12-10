@@ -1,0 +1,92 @@
+{
+  "_config": {
+    "seg_len": 100,
+    "seg_step": 50,
+    "batch": 800,
+    "lr0": 0.001,
+    "patience": 10,
+    "lr_cycles": 4,
+    "folds": 10,
+    "all_walks": true,
+    "n_segments": 65918,
+    "n_subjects": 165
+  },
+  "identity_only": {
+    "identity_only_acc": 0.9893958880460936,
+    "rho": 0.9753784719895217
+  },
+  "faithful": {
+    "arm": "faithful",
+    "segment_acc": 0.8006462574714038,
+    "segment_f1": 0.8610579515537276,
+    "segment_auc": 0.7869365351751818,
+    "n_segments": 65918,
+    "n_folds": 10,
+    "seconds": 2488.2,
+    "device": "cuda",
+    "subject_acc": 0.8,
+    "n_subjects": 165,
+    "walk_acc": 0.8300653594771242,
+    "n_walks": 306
+  },
+  "corrected": {
+    "arm": "corrected",
+    "segment_acc": 0.7321368973573227,
+    "segment_f1": 0.814509775083779,
+    "segment_auc": 0.7190972060548593,
+    "n_segments": 65918,
+    "n_folds": 10,
+    "seconds": 1507.1,
+    "device": "cuda",
+    "subject_acc": 0.7151515151515152,
+    "n_subjects": 165,
+    "walk_acc": 0.7679738562091504,
+    "n_walks": 306
+  },
+  "record_wise": {
+    "arm": "record_wise",
+    "segment_acc": 0.9834946448617979,
+    "segment_f1": 0.9881864969923343,
+    "segment_auc": 0.9984435495233974,
+    "n_segments": 65918,
+    "n_folds": 10,
+    "seconds": 3816.1,
+    "device": "cuda",
+    "subject_acc": 1.0,
+    "n_subjects": 165,
+    "walk_acc": 0.9967320261437909,
+    "n_walks": 306
+  },
+  "selection_leakage_pts": 6.85,
+  "identity_leakage_pts": 25.14,
+  "faithful__seed2": {
+    "arm": "faithful",
+    "segment_acc": 0.7984313844473436,
+    "segment_f1": 0.8587586236220808,
+    "segment_auc": 0.7924006188293625,
+    "n_segments": 65918,
+    "n_folds": 10,
+    "seconds": 3209.5,
+    "device": "cuda",
+    "subject_acc": 0.8242424242424242,
+    "n_subjects": 165,
+    "walk_acc": 0.8366013071895425,
+    "n_walks": 306,
+    "seed": 2
+  },
+  "corrected__seed2": {
+    "arm": "corrected",
+    "segment_acc": 0.6933311083467338,
+    "segment_f1": 0.783289201445096,
+    "segment_auc": 0.685851842055949,
+    "n_segments": 65918,
+    "n_folds": 10,
+    "seconds": 2485.5,
+    "device": "cuda",
+    "subject_acc": 0.6848484848484848,
+    "n_subjects": 165,
+    "walk_acc": 0.696078431372549,
+    "n_walks": 306,
+    "seed": 2
+  }
+}

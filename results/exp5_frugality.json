@@ -1,0 +1,201 @@
+{
+  "gaitpdb": [
+    {
+      "sensor_set": "all16+totals",
+      "n_sensors": 16,
+      "n_features": 169,
+      "logreg": {
+        "subject_acc": 0.7238644784237468,
+        "subject_acc_ci": [
+          0.7042229060755094,
+          0.7435060507719842
+        ],
+        "subject_auc": 0.7878233435548647
+      },
+      "rf": {
+        "subject_acc": 0.7583810676716122,
+        "subject_acc_ci": [
+          0.7346993701326938,
+          0.7820627652105305
+        ],
+        "subject_auc": 0.8424779964080491
+      }
+    },
+    {
+      "sensor_set": "all16",
+      "n_sensors": 16,
+      "n_features": 144,
+      "logreg": {
+        "subject_acc": 0.7308140433967032,
+        "subject_acc_ci": [
+          0.7117728397433183,
+          0.7498552470500881
+        ],
+        "subject_auc": 0.7959670575992293
+      },
+      "rf": {
+        "subject_acc": 0.7591291229635564,
+        "subject_acc_ci": [
+          0.7356010690713832,
+          0.7826571768557296
+        ],
+        "subject_auc": 0.8378738218955898
+      }
+    },
+    {
+      "sensor_set": "4perfoot",
+      "n_sensors": 8,
+      "n_features": 72,
+      "logreg": {
+        "subject_acc": 0.7508193237070406,
+        "subject_acc_ci": [
+          0.7298098710540487,
+          0.7718287763600326
+        ],
+        "subject_auc": 0.8190028406112708
+      },
+      "rf": {
+        "subject_acc": 0.767625388052831,
+        "subject_acc_ci": [
+          0.7456446835998655,
+          0.7896060925057965
+        ],
+        "subject_auc": 0.8440212088669504
+      }
+    },
+    {
+      "sensor_set": "2perfoot",
+      "n_sensors": 4,
+      "n_features": 36,
+      "logreg": {
+        "subject_acc": 0.7497870494055411,
+        "subject_acc_ci": [
+          0.723558785235788,
+          0.7760153135752942
+        ],
+        "subject_auc": 0.827691030907301
+      },
+      "rf": {
+        "subject_acc": 0.7573229084992993,
+        "subject_acc_ci": [
+          0.7369684948970335,
+          0.777677322101565
+        ],
+        "subject_auc": 0.838553793328806
+      }
+    },
+    {
+      "sensor_set": "totals_only",
+      "n_sensors": 2,
+      "n_features": 25,
+      "logreg": {
+        "subject_acc": 0.60281669945812,
+        "subject_acc_ci": [
+          0.5795142599988862,
+          0.6261191389173538
+        ],
+        "subject_auc": 0.6325953783427779
+      },
+      "rf": {
+        "subject_acc": 0.6304088386920792,
+        "subject_acc_ci": [
+          0.6145616443656502,
+          0.6462560330185082
+        ],
+        "subject_auc": 0.673688790819689
+      }
+    },
+    {
+      "sensor_set": "1perfoot",
+      "n_sensors": 2,
+      "n_features": 18,
+      "logreg": {
+        "subject_acc": 0.6524511383074748,
+        "subject_acc_ci": [
+          0.6281087329077331,
+          0.6767935437072166
+        ],
+        "subject_auc": 0.7110642501462453
+      },
+      "rf": {
+        "subject_acc": 0.6502815356713749,
+        "subject_acc_ci": [
+          0.6291836326404616,
+          0.6713794387022882
+        ],
+        "subject_auc": 0.7203679762443643
+      }
+    },
+    {
+      "sensor_set": "1sensor",
+      "n_sensors": 1,
+      "n_features": 9,
+      "logreg": {
+        "subject_acc": 0.6594500958369774,
+        "subject_acc_ci": [
+          0.6392190375432821,
+          0.6796811541306728
+        ],
+        "subject_auc": 0.7191602205538983
+      },
+      "rf": {
+        "subject_acc": 0.5961341129116133,
+        "subject_acc_ci": [
+          0.5792532414545508,
+          0.6130149843686759
+        ],
+        "subject_auc": 0.6454714724367929
+      }
+    }
+  ],
+  "gaitndd": [
+    {
+      "group": "stride_only",
+      "n_features": 19,
+      "logreg": {
+        "loso_subject_acc": 0.640625,
+        "loso_subject_f1": 0.62972334682861
+      },
+      "rf": {
+        "loso_subject_acc": 0.46875,
+        "loso_subject_f1": 0.45695920493080733
+      }
+    },
+    {
+      "group": "stride+swing",
+      "n_features": 56,
+      "logreg": {
+        "loso_subject_acc": 0.65625,
+        "loso_subject_f1": 0.6442805537633124
+      },
+      "rf": {
+        "loso_subject_acc": 0.71875,
+        "loso_subject_f1": 0.7119009725906278
+      }
+    },
+    {
+      "group": "stride+stance",
+      "n_features": 56,
+      "logreg": {
+        "loso_subject_acc": 0.65625,
+        "loso_subject_f1": 0.6419264286911346
+      },
+      "rf": {
+        "loso_subject_acc": 0.65625,
+        "loso_subject_f1": 0.6443140193140193
+      }
+    },
+    {
+      "group": "all_intervals",
+      "n_features": 111,
+      "logreg": {
+        "loso_subject_acc": 0.625,
+        "loso_subject_f1": 0.6162607810155181
+      },
+      "rf": {
+        "loso_subject_acc": 0.6875,
+        "loso_subject_f1": 0.6830619412515964
+      }
+    }
+  ]
+}

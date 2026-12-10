@@ -1,0 +1,52 @@
+{
+  "gaitndd": {
+    "overall": {
+      "reid_acc": 0.9332821590174533,
+      "n_subjects": 64,
+      "n_windows": 1364,
+      "chance": 0.015625
+    },
+    "within_class": {
+      "control": {
+        "reid_acc": 0.9566827101073677,
+        "n_subjects": 16,
+        "chance": 0.0625
+      },
+      "pd": {
+        "reid_acc": 0.963817277250113,
+        "n_subjects": 15,
+        "chance": 0.06666666666666667
+      },
+      "hd": {
+        "reid_acc": 0.9504085801838611,
+        "n_subjects": 20,
+        "chance": 0.05
+      },
+      "als": {
+        "reid_acc": 0.9818181818181818,
+        "n_subjects": 13,
+        "chance": 0.07692307692307693
+      }
+    }
+  },
+  "gaitpdb": {
+    "overall": {
+      "reid_acc": 0.9916430880947009,
+      "n_subjects": 165,
+      "n_windows": 6821,
+      "chance": 0.006060606060606061
+    },
+    "within_class": {
+      "control": {
+        "reid_acc": 0.999650959860384,
+        "n_subjects": 72,
+        "chance": 0.013888888888888888
+      },
+      "pd": {
+        "reid_acc": 0.9984829329962073,
+        "n_subjects": 93,
+        "chance": 0.010752688172043012
+      }
+    }
+  }
+}

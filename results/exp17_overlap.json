@@ -1,0 +1,48 @@
+{
+  "ndd_4class": {
+    "overlapping": {
+      "n_windows": 1364,
+      "n_subjects": 64,
+      "record_acc": 0.9208198664081018,
+      "subject_acc": 0.6142701697816142,
+      "gap": 0.30654969662648757,
+      "reid_acc": 0.9332821590174533,
+      "reid_chance": 0.015625,
+      "majority": 0.3255131964809384
+    },
+    "non_overlapping": {
+      "n_windows": 699,
+      "n_subjects": 64,
+      "record_acc": 0.8454779033915724,
+      "subject_acc": 0.6447765489174393,
+      "gap": 0.20070135447413306,
+      "reid_acc": 0.868365878725591,
+      "reid_chance": 0.015625,
+      "majority": 0.3261802575107296
+    },
+    "gap_retained_frac": 0.6547106608905754
+  },
+  "pdb_pd_vs_ctrl": {
+    "overlapping": {
+      "n_windows": 6821,
+      "n_subjects": 165,
+      "record_acc": 0.9854860193569872,
+      "subject_acc": 0.7619721605459979,
+      "gap": 0.22351385881098929,
+      "reid_acc": 0.9916430880947009,
+      "reid_chance": 0.006060606060606061,
+      "majority": 0.5799736109074916
+    },
+    "non_overlapping": {
+      "n_windows": 3481,
+      "n_subjects": 165,
+      "record_acc": 0.9747229505763617,
+      "subject_acc": 0.7632451713506042,
+      "gap": 0.2114777792257575,
+      "reid_acc": 0.9885090453338611,
+      "reid_chance": 0.006060606060606061,
+      "majority": 0.5791439241597243
+    },
+    "gap_retained_frac": 0.946150634017688
+  }
+}

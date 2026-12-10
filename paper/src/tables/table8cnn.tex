@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\setlength{\tabcolsep}{5pt}
+\centering
+\small
+\caption{The leakage gap is not an artifact of hand-crafted features. A 1D-CNN trained end-to-end on the \emph{raw} multichannel signal shows the same large gap, and its subject-disjoint accuracy is no better than the shallow models'. We do not observe a monotone capacity--gap relation: on gaitndd 4-class the CNN's gap is \emph{smaller} than the random forest's.}
+\label{tab:cnn}
+\begin{tabular}{lcccc}
+\toprule
+Task & CNN rec. & CNN subj. & CNN $\Delta$ & Best shallow $\Delta$ \\
+\midrule
+gaitndd 4-class & 87.0 & 59.3 & 27.6 & 29.0 \\
+gaitndd ctrl/dis. & 94.4 & 79.8 & 14.6 & 11.3 \\
+gaitpdb PD/ctrl & 99.2 & 71.7 & 27.5 & 25.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}

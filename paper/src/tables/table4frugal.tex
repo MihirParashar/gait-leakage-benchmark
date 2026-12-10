@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Subject-disjoint (subject-wise) gaitpdb PD-vs-control accuracy as physical force sensors are removed. Most of the accuracy survives drastic reduction.}
+\label{tab:frugal}
+\begin{tabular}{lcccc}
+\toprule
+Sensor set & \#Sens. & RF acc. & RF AUC & LR acc. \\
+\midrule
+\texttt{all16+totals} & 16 & 75.8\% & 0.84 & 72.4\% \\
+\texttt{all16} & 16 & 75.9\% & 0.84 & 73.1\% \\
+\texttt{4perfoot} & 8 & 76.8\% & 0.84 & 75.1\% \\
+\texttt{2perfoot} & 4 & 75.7\% & 0.84 & 75.0\% \\
+\texttt{totals\_only} & 2 & 63.0\% & 0.67 & 60.3\% \\
+\texttt{1perfoot} & 2 & 65.0\% & 0.72 & 65.2\% \\
+\texttt{1sensor} & 1 & 59.6\% & 0.65 & 65.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}

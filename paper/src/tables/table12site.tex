@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Leave-one-site-out on gaitpdb} (rf, subject-level).
+Both protocols are subject-disjoint; they differ only in whether the held-out
+subjects come from one study or from all three. The matched control draws the same
+number of train/test subjects at random across sites, so the penalty is not a
+training-set-size effect. Three sites means three folds, so we read this as a bounded
+caution, not a headline.}
+\label{tab:site}
+\begin{tabular}{lcccc}
+\toprule
+Held-out site & $n$ subj & LOSiO & size-matched & penalty \\
+\midrule
+Ga & 47 & 63.8 & 75.5 $\pm$ 5.3 & +11.7 \\
+Ju & 54 & 75.9 & 75.2 $\pm$ 3.7 & -0.7 \\
+Si & 64 & 68.8 & 74.2 $\pm$ 5.3 & +5.5 \\
+\midrule
+mean & n/a & 69.5 & 75.0 & +5.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

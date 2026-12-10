@@ -1,0 +1,20 @@
+# Tested with Python 3.10 on Windows (CPU-only, no GPU required).
+numpy>=1.23
+scipy>=1.9
+scikit-learn>=1.1
+pandas>=1.5
+matplotlib>=3.5
+
+# Only for the two neural experiments -- exp9 (1D-CNN on the raw signal) and
+# exp12 (the El Maachi et al. replication). Every other experiment, including the
+# audit and the identity-only classifier, runs without torch, and both neural
+# steps are skipped gracefully if it is absent.
+#
+#   CPU wheel:   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   CUDA wheel:  pip install torch --index-url https://download.pytorch.org/whl/cu121
+#
+# exp9 is tolerable on CPU. exp12 trains an 18-branch CNN over ~66k segments for
+# 10 folds x 3 arms and really wants a GPU: ~1 h on an RTX 2060 (12 GB), which is
+# what the reported numbers were produced on.
+# On pre-AVX2 CPUs (e.g. Ivy Bridge) recent wheels fail to load; pin torch==2.0.1.
+torch>=2.0

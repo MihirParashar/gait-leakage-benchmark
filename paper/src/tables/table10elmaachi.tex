@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Reimplementing \citet{elmaachi2020convnet} on gaitpdb. Upper block: the submitted runs (GPU), subject-level folds. Lower block: new runs with the two choices of the released code (folds over walk files; checkpoint selection on the held-out fold), grouped-convolution implementation (CPU and GPU). Mean $\pm$ s.d.\ over seeds where more than one seed was run. Segment accuracy is pooled over tested segments; for file-wise folds, six never-held-out files are not tested.}
+\label{tab:elmaachi}
+\begin{tabular}{lccc}
+\toprule
+Protocol & Segment acc.\ (\%) & Subject vote (\%) & seeds \\
+\midrule
+El Maachi et al., as reported & 98.7 & n/a & n/a \\
+\;\;subject folds, selection on held-out fold & 80.0$\pm$0.2 & 81.2$\pm$1.7 & 2 \\
+\;\;subject folds, inner validation from training subjects & 71.3$\pm$2.7 & 70.0$\pm$2.1 & 2 \\
+\;\;record-wise segments & 98.3 & 100.0 & 1 \\
+\midrule
+\;\;file-wise folds, selection on held-out fold & 88.3 & 89.6 & 1 \\
+\midrule
+identity-only (no labels), file-wise folds & 84.4 & n/a & 1 \\
+identity-only (no labels), record-wise & 98.9 & n/a & 1 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Closed-set subject re-identification accuracy from a single gait window, overall and within each diagnostic class, versus chance. High within-class identifiability is the leakage channel exploited by record-wise splitting.}
+\label{tab:reid}
+\begin{tabular}{llccc}
+\toprule
+Dataset & Subset & Re-ID acc. & Chance & Ratio \\
+\midrule
+gaitndd & overall & 93.3\% & 1.56\% & 60$\times$ \\
+ & within control & 95.7\% & 6.25\% & 15$\times$ \\
+ & within pd & 96.4\% & 6.67\% & 14$\times$ \\
+ & within hd & 95.0\% & 5.00\% & 19$\times$ \\
+ & within als & 98.2\% & 7.69\% & 13$\times$ \\
+\midrule
+gaitpdb & overall & 99.2\% & 0.61\% & 164$\times$ \\
+ & within control & 100.0\% & 1.39\% & 72$\times$ \\
+ & within pd & 99.8\% & 1.08\% & 93$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

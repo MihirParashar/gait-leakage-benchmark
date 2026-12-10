@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Error decomposition of the identity-only classifier (RF probe, records pooled over folds). $q$: share of misidentified records that still receive their own label. At $\kappa=1$, accuracy $=\rho+(1-\rho)q$ exactly.}
+\label{tab:decomp}
+\begin{tabular}{lccccc}
+\toprule
+Task & $\rho$ & $q$ & $\rho+(1-\rho)q$ & Id-only & $\pi_{\max}$ \\
+\midrule
+gaitndd 4-class & 0.933 & 0.42 & 0.961 & 0.961 & 0.326 \\
+gaitndd ctrl/dis. & 0.933 & 0.68 & 0.979 & 0.979 & 0.729 \\
+gaitpdb PD/ctrl & 0.992 & 0.11 & 0.993 & 0.993 & 0.580 \\
+PD voice & 0.856 & 0.75 & 0.964 & 0.964 & 0.754 \\
+UCI EEG & 0.854 & 0.63 & 0.946 & 0.946 & 0.617 \\
+\bottomrule
+\end{tabular}
+\end{table}

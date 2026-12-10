@@ -1,0 +1,178 @@
+{
+  "n_windows": 6821,
+  "n_subjects": 165,
+  "n_sites": 3,
+  "site_composition": {
+    "Ga": {
+      "n_subjects": 47,
+      "n_windows": 2115,
+      "counts": {
+        "control": 18,
+        "pd": 29
+      },
+      "modal_label": "pd",
+      "pd_frac": 0.6170212765957447
+    },
+    "Ju": {
+      "n_subjects": 54,
+      "n_windows": 1826,
+      "counts": {
+        "control": 25,
+        "pd": 29
+      },
+      "modal_label": "pd",
+      "pd_frac": 0.5370370370370371
+    },
+    "Si": {
+      "n_subjects": 64,
+      "n_windows": 2880,
+      "counts": {
+        "control": 29,
+        "pd": 35
+      },
+      "modal_label": "pd",
+      "pd_frac": 0.546875
+    }
+  },
+  "site_as_identity": {
+    "kappa": 0.5799736109074916,
+    "rho_tilde": 0.9977437746907537,
+    "rho_overall": 0.9972148281825701,
+    "bound": 0.5786650597678671,
+    "majority_baseline": 0.5799736109074916,
+    "leakage_capacity": -0.0013085511396244698,
+    "identity_only_acc": 0.5799730377149732,
+    "recommendation": "INCONCLUSIVE (Lambda<=0): the identity channel alone cannot beat the majority\n  baseline -- but this is NOT an all-clear. Residual identity can still inflate a\n  real model, and other leakage channels (session, temporal, model selection on\n  the reported fold) are untested by this audit. Subject-disjoint CV remains the\n  safe default."
+  },
+  "site_reid": {
+    "logreg": {
+      "acc": 0.8353615202002299,
+      "sd": 0.008208252138048702
+    },
+    "rf": {
+      "acc": 0.9972148281825701,
+      "sd": 0.0018768099489407625
+    },
+    "chance": 0.4222254801348776
+  },
+  "generalization": {
+    "logreg": {
+      "folds": [
+        {
+          "site": "Ga",
+          "n_test_subjects": 47,
+          "n_train_subjects": 118,
+          "losio_window_acc": 0.6643026004728132,
+          "losio_subject_acc": 0.6595744680851063,
+          "majority_baseline": 0.6170212765957447,
+          "matched_window_acc": 0.7219335574805374,
+          "matched_window_sd": 0.04510424619485058,
+          "matched_subject_acc": 0.7425531914893616,
+          "matched_subject_sd": 0.052935554487764803,
+          "site_penalty_window": -0.05763095700772425,
+          "site_penalty_subject": -0.08297872340425527
+        },
+        {
+          "site": "Ju",
+          "n_test_subjects": 54,
+          "n_train_subjects": 111,
+          "losio_window_acc": 0.7415115005476451,
+          "losio_subject_acc": 0.7407407407407407,
+          "majority_baseline": 0.5892661555312158,
+          "matched_window_acc": 0.7030733486506678,
+          "matched_window_sd": 0.029294869170268963,
+          "matched_subject_acc": 0.7138888888888889,
+          "matched_subject_sd": 0.04478074921979165,
+          "site_penalty_window": 0.0384381518969773,
+          "site_penalty_subject": 0.026851851851851793
+        },
+        {
+          "site": "Si",
+          "n_test_subjects": 64,
+          "n_train_subjects": 101,
+          "losio_window_acc": 0.7190972222222223,
+          "losio_subject_acc": 0.71875,
+          "majority_baseline": 0.546875,
+          "matched_window_acc": 0.7046759269480684,
+          "matched_window_sd": 0.03654917320178823,
+          "matched_subject_acc": 0.7125,
+          "matched_subject_sd": 0.04619295468467026,
+          "site_penalty_window": 0.014421295274153922,
+          "site_penalty_subject": 0.006249999999999978
+        }
+      ],
+      "losio_window_acc": 0.7083037744142269,
+      "losio_subject_acc": 0.7063550696086157,
+      "matched_window_acc": 0.7098942776930913,
+      "matched_subject_acc": 0.7229806934594168,
+      "site_penalty_window": -0.0015905032788643414,
+      "site_penalty_subject": -0.016625623850801168,
+      "mixed_site_window_acc": 0.7215969491973632,
+      "mixed_site_subject_acc": 0.7389260249554368
+    },
+    "rf": {
+      "folds": [
+        {
+          "site": "Ga",
+          "n_test_subjects": 47,
+          "n_train_subjects": 118,
+          "losio_window_acc": 0.6463356973995272,
+          "losio_subject_acc": 0.6382978723404256,
+          "majority_baseline": 0.6170212765957447,
+          "matched_window_acc": 0.7499491247117347,
+          "matched_window_sd": 0.039129483464578556,
+          "matched_subject_acc": 0.7553191489361702,
+          "matched_subject_sd": 0.052764241564413804,
+          "site_penalty_window": -0.10361342731220746,
+          "site_penalty_subject": -0.11702127659574468
+        },
+        {
+          "site": "Ju",
+          "n_test_subjects": 54,
+          "n_train_subjects": 111,
+          "losio_window_acc": 0.7897042716319824,
+          "losio_subject_acc": 0.7592592592592593,
+          "majority_baseline": 0.5892661555312158,
+          "matched_window_acc": 0.745489478187557,
+          "matched_window_sd": 0.02931127380033303,
+          "matched_subject_acc": 0.7518518518518518,
+          "matched_subject_sd": 0.03675820970607261,
+          "site_penalty_window": 0.04421479344442547,
+          "site_penalty_subject": 0.007407407407407529
+        },
+        {
+          "site": "Si",
+          "n_test_subjects": 64,
+          "n_train_subjects": 101,
+          "losio_window_acc": 0.7083333333333334,
+          "losio_subject_acc": 0.6875,
+          "majority_baseline": 0.546875,
+          "matched_window_acc": 0.7426006833180796,
+          "matched_window_sd": 0.04643689199710659,
+          "matched_subject_acc": 0.7421875,
+          "matched_subject_sd": 0.05310201708739509,
+          "site_penalty_window": -0.03426734998474623,
+          "site_penalty_subject": -0.0546875
+        }
+      ],
+      "losio_window_acc": 0.7147911007882811,
+      "losio_subject_acc": 0.6950190438665617,
+      "matched_window_acc": 0.7460130954057904,
+      "matched_subject_acc": 0.7497861669293407,
+      "site_penalty_window": -0.031221994617509408,
+      "site_penalty_subject": -0.054767123062779054,
+      "mixed_site_window_acc": 0.7727081819167483,
+      "mixed_site_subject_acc": 0.7753119429590016
+    }
+  },
+  "config": {
+    "win": 500,
+    "step": 250,
+    "models": [
+      "logreg",
+      "rf"
+    ],
+    "n_matched_repeats": 20,
+    "seed": 0
+  }
+}
