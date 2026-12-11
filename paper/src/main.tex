@@ -66,7 +66,7 @@ Machine Learning\ifextended\\ (Extended Version with Technical Appendix)\fi}
 \maketitle
 
 \begin{abstract}
-In repeated-measurement data each subject contributes many trials or windows, so a
+In repeated-measurement data, each subject contributes many trials or windows, so a
 model evaluated with a record-wise split can score well by recognizing the subject
 instead of solving the task. Subject-disjoint evaluation avoids this, but it cannot say
 whether an existing record-wise result is evidence. We show that a record-wise protocol
@@ -74,13 +74,13 @@ admits a classifier of accuracy at least $\tilde\rho\kappa$, where $\tilde\rho$ 
 subject re-identifiability and $\kappa$ is the share of records whose label equals their
 subject's modal training label. Both factors are estimated from the data before the
 target model is trained, and the classifier that attains the bound is identity
-prediction followed by a training-label lookup. On two gait datasets this
+prediction followed by a training-label lookup. On two gait datasets, this
 identity-only classifier reaches \val{idonly_pdb} and \val{idonly_ndd4} window-level
 accuracy, matching or exceeding every model trained on the diagnosis, while the best
 window-level subject-disjoint accuracies are \val{besthon_pdb} and \val{besthon_ndd4}. When
 we vary $\kappa$ by relabeling gaitndd, a random forest's leakage gap tracks it
-($r=\val{ks_ndd_corrkg}$), and on EEG the audit predicted a large effect before any task
-model was trained (identity-only accuracy \val{eeg_idonly}). On EEG the restricted
+($r=\val{ks_ndd_corrkg}$), and on EEG, the audit predicted a large effect before any task
+model was trained (identity-only accuracy \val{eeg_idonly}). On EEG, the restricted
 permutation test passes a random forest whose record-wise score the audit flags, because
 the two answer different questions. We also measure a model-selection channel that
 subject-disjoint splitting does not close, and show that folds formed over walk files
