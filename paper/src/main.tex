@@ -483,12 +483,12 @@ gait datasets, then check two controls that vary it with the task intact.
 \paragraph{The sweep.} On each gait dataset, we relabel each window independently,
 keeping the subject's label with probability $q'$ and otherwise drawing uniformly. This
 sweeps $\kappa$ from chance to $1$ without changing $X$, so re-identifiability is fixed
-(mean $\tilde\rho=\val{ks_ndd_rho}$, s.d.\ \val{ks_ndd_rhosd}). The identity-only accuracy
-stays within \val{ks_ndd_mae} points of $\tilde\rho\kappa$ on average (\val{ks_pdb_mae}
+(gaitndd: mean $\tilde\rho=\val{ks_ndd_rho}$, s.d.\ \val{ks_ndd_rhosd}; gaitpdb: \val{ks_pdb_rho}). The identity-only accuracy
+stays within \val{ks_ndd_mae} points of $\tilde\rho\kappa$ on average on gaitndd (\val{ks_pdb_mae}
 on gaitpdb), which is close to tautological. The informative result is that the gap of a
-disease-trained RF tracks $\kappa$ ($r=\val{ks_ndd_corrkg}$), falling from
+disease-trained RF tracks $\kappa$: on gaitndd ($r=\val{ks_ndd_corrkg}$) it falls from
 \val{ks_ndd_gaphi} points at $\kappa=\val{ks_ndd_kmax}$ to \val{ks_ndd_gaplo} at
-$\kappa=\val{ks_ndd_kmin}$ (Figure~\ref{fig:kappactrl}, right; each point is one 5-fold run, so the
+$\kappa=\val{ks_ndd_kmin}$, and on gaitpdb ($r=\val{ks_pdb_corrkg}$) from \val{ks_pdb_gaphi} to \val{ks_pdb_gaplo} (Figure~\ref{fig:kappactrl}, right; each point is one 5-fold run, so the
 value at $\kappa=1$ differs from the five-repeat average in \S\ref{sec:gap}). Randomizing labels also destroys the
 task, so the sweep alone cannot separate ``identity stopped helping'' from ``nothing
 helps''.
