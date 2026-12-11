@@ -166,10 +166,85 @@ def fig_kappa_controls():
         MF.save(fig, "figkappacontrols")
 
 
+def appendix_print(fn, width, legend_inside=None, legend_ncol=None, drop_titles=False, post=None):
+    """Redraw an appendix figure from make_figures at the width it is included at
+    (text width 7.0 in, or the 3.3125 in column), with 9 pt text and a constrained
+    layout, so the extended version prints it 1:1 instead of shrinking it."""
+    import matplotlib.pyplot as plt
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+    from matplotlib.text import Text
+    orig_sub, orig_fleg, orig_aleg, orig_save = plt.subplots, Figure.legend, Axes.legend, MF.save
+    orig_sup = Figure.suptitle
+
+    def sub(*a, figsize=None, **k):
+        w, h = figsize or plt.rcParams["figure.figsize"]
+        for key in ("layout", "constrained_layout", "tight_layout"):
+            k.pop(key, None)
+        return orig_sub(*a, figsize=(width, max(2.4, h * width / w * 1.3)), layout="constrained", **k)
+
+    def fleg(self, *a, **k):
+        k.pop("bbox_to_anchor", None); k.pop("fontsize", None)
+        handles = a[0] if a else k.get("handles", [])
+        k["loc"] = "outside lower center"; k["ncol"] = min(4, max(1, len(handles)))
+        return orig_fleg(self, *a, **k)
+
+    def aleg(self, *a, **k):
+        k.pop("fontsize", None)
+        if legend_inside:
+            k.pop("bbox_to_anchor", None); k["loc"] = legend_inside
+        if legend_ncol:
+            k["ncol"] = legend_ncol
+        return orig_aleg(self, *a, **k)
+
+    def sup(self, *a, **k):  # the caption states the takeaway; a suptitle only crowds the panels
+        return None
+
+    def save(fig, name):
+        if drop_titles:
+            for ax in fig.axes:
+                ax.set_title("")
+        if post:
+            post(fig)
+        for txt in fig.findobj(Text):
+            if txt.get_text() and txt.get_fontsize() < 9:
+                txt.set_fontsize(9)
+        orig_save(fig, name)
+
+    plt.subplots, Figure.legend, Axes.legend, MF.save = sub, fleg, aleg, save
+    Figure.suptitle = sup
+    try:
+        with plt.rc_context(PRINT_RC):
+            fn()
+    finally:
+        plt.subplots, Figure.legend, Axes.legend, MF.save = orig_sub, orig_fleg, orig_aleg, orig_save
+        Figure.suptitle = orig_sup
+
+
+
+def _post_bound(fig):
+    """fig6bound at text width: one shared legend under both panels, a shorter right
+    title, and slanted task names so they do not collide."""
+    axL, axR = fig.axes[:2]
+    axR.set_title("Identity-only vs. best subject-disjoint")
+    for lab in axR.get_xticklabels():
+        lab.set_rotation(35); lab.set_ha("right")
+    h, l = [], []
+    for ax in (axL, axR):
+        hh, ll = ax.get_legend_handles_labels(); h += hh; l += ll
+        if ax.get_legend():
+            ax.get_legend().remove()
+    fig.legend(h, l, frameon=False)
+
 if __name__ == "__main__":
-    for fn in (fig_leakage_gap_cr, MF.fig_doseresponse, MF.fig_reid, MF.fig_frugality,
-               MF.fig_confusion_and_roc, fig_bound_and_oracle_cr, fig_idonly_bars_cr,
-               MF.fig_cnn, MF.fig_kappa_sweep, fig_kappa_controls):
+    for fn in (fig_leakage_gap_cr, fig_idonly_bars_cr, fig_kappa_controls,
+               lambda: appendix_print(MF.fig_doseresponse, TEXT_W),
+               lambda: appendix_print(MF.fig_reid, TEXT_W),
+               lambda: appendix_print(MF.fig_frugality, COL_W, legend_inside="lower right", drop_titles=True),
+               lambda: appendix_print(MF.fig_confusion_and_roc, TEXT_W),
+               lambda: appendix_print(fig_bound_and_oracle_cr, TEXT_W, post=_post_bound),
+               lambda: appendix_print(MF.fig_cnn, TEXT_W),
+               lambda: appendix_print(MF.fig_kappa_sweep, TEXT_W, legend_ncol=1)):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

@@ -129,22 +129,22 @@ Appendix~\ref{app:elmaachi}, two were trained on a CPU and eight on the same RTX
 \input{tables/table2reid.tex}
 \input{tables/table3honest.tex}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\linewidth]{fig3reid.pdf}
+\includegraphics[width=\textwidth]{fig3reid.pdf}
 \caption{Closed-set subject re-identification accuracy from a single gait window,
 overall and within each diagnostic class, versus chance (black ticks).}
 \label{fig:reid}
-\end{figure}
+\end{figure*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\linewidth]{fig4honest.pdf}
+\includegraphics[width=\textwidth]{fig4honest.pdf}
 \caption{Subject-disjoint (LOSO, subject-level) performance: confusion matrices for the
 gaitndd four-class and gaitpdb binary tasks, and the gaitpdb ROC and reliability
 curves.}
 \label{fig:honest}
-\end{figure}
+\end{figure*}
 
 \section{The bound fold by fold}\label{app:bound}
 Folds are 5-fold, except 3-fold on voice, whose speakers contribute about six recordings
@@ -160,15 +160,15 @@ contradicting it.
 
 The error decomposition of the identity-only classifier is in Appendix~\ref{app:probes}.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\linewidth]{fig6bound.pdf}
+\includegraphics[width=\textwidth]{fig6bound.pdf}
 \caption{\textbf{Left:} every CV fold of every dataset, the floor $\tilde\rho\kappa$ (x)
 versus the accuracy of the identity-only classifier (y); open markers are the posterior
 variant. \textbf{Right:} the identity-only classifier against the best subject-disjoint
 model and the majority baseline (window-level).}
 \label{fig:bound}
-\end{figure}
+\end{figure*}
 
 \section{El Maachi et al.: reimplementation and released code}\label{app:elmaachi}
 \input{tables/table10elmaachi.tex}
@@ -261,16 +261,16 @@ $\kappa$ at $r=\val{ks_ndd_corrkg}$ on gaitndd and $r=\val{ks_pdb_corrkg}$ on ga
 The two controls of \S\ref{sec:kappa} (site grouping and HAR) vary $\kappa$ with the task
 intact.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{fig8kappa.pdf}
+\includegraphics[width=\textwidth]{fig8kappa.pdf}
 \caption{The controlled $\kappa$ sweep. Features are never modified, so $\tilde\rho$ is
 constant; only $\kappa$ varies. \textbf{Left:} identity-only accuracy against the floor
 $\tilde\rho\kappa$ (near-tautological by construction). \textbf{Right:} the leakage gap
 of an RF trained on the relabeled data grows with $\kappa$ and vanishes as $\kappa$
 approaches chance, while subjects stay re-identifiable.}
 \label{fig:kappa}
-\end{figure}
+\end{figure*}
 
 \section{The permutation baseline}\label{app:perm}
 We implement the identity-confounding permutation test of \citet{chaibubneto2019} under
@@ -334,14 +334,14 @@ protocols use the same network, schedule and seed.
 
 \input{tables/table8cnn.tex}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\linewidth]{fig7cnn.pdf}
+\includegraphics[width=\textwidth]{fig7cnn.pdf}
 \caption{Left: the leakage gap survives end-to-end learning on the raw signal. Right: the
 subject-wise ceiling does not rise, so neither the gap nor the modest subject-wise
 performance is an artifact of hand-crafted features.}
 \label{fig:cnn}
-\end{figure}
+\end{figure*}
 
 \section{Per-subject normalization}\label{app:mitigation}
 We compare raw features with per-subject $z$-scored features (each subject standardized
@@ -359,13 +359,13 @@ score stays high while the subject-wise score is flat or declines, so the gap wi
 (Figure~\ref{fig:dose}). More windows give a leaky split more chances to match a test
 window to the same subject in training.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\linewidth]{fig2dose.pdf}
+\includegraphics[width=\textwidth]{fig2dose.pdf}
 \caption{Accuracy versus windows per subject. Record-wise accuracy (red) stays high;
 subject-wise accuracy (blue) is flat or declines.}
 \label{fig:dose}
-\end{figure}
+\end{figure*}
 
 \section{Sensor requirements of leakage-free screening}\label{app:frugal}
 Table~\ref{tab:frugal} and Figure~\ref{fig:frugal} show subject-wise PD-vs-control
@@ -378,7 +378,7 @@ the full array (\val{frug_four} vs.\ \val{frug_all}). With two sensors accuracy 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.55\linewidth]{fig5frugal.pdf}
+\includegraphics[width=\linewidth]{fig5frugal.pdf}
 \caption{Subject-wise PD-vs-control accuracy versus number of force sensors.}
 \label{fig:frugal}
 \end{figure}
