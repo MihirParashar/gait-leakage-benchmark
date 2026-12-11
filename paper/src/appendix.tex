@@ -172,7 +172,7 @@ model and the majority baseline (window-level).}
 
 \section{El Maachi et al.: reimplementation and released code}\label{app:elmaachi}
 \input{tables/table10elmaachi.tex}
-\paragraph{Reimplementation (submitted).} We reimplemented the architecture of
+\paragraph{Reimplementation.} We reimplemented the architecture of
 \citet{elmaachi2020convnet} from their Table~1: eighteen parallel 1D-convnet branches,
 one per force channel (conv8, conv16, pool, conv16, conv16, pool, flatten, FC100; SELU;
 dropout 0.5), concatenated into FC100, FC20 and one output. We follow their segmentation
@@ -180,7 +180,7 @@ dropout 0.5), concatenated into FC100, FC20 and one output. We follow their segm
 segments) and their described optimizer (NAdam, learning rate $10^{-3}$, batch 800,
 early-stopping patience 10 with best-weight restoration, learning rate halved and the
 process repeated four times), with channel standardization from the training fold. The
-submitted arms differ in one respect each: \textbf{subject folds, selection on the
+three arms differ in one respect each: \textbf{subject folds, selection on the
 held-out fold} (early stopping monitors the reported fold); \textbf{inner validation}
 (early stopping monitors whole subjects held out from the training fold);
 \textbf{record-wise} (segments split ignoring subject).
@@ -215,14 +215,14 @@ for which the lookup $m$ is undefined) is not the quantity of Prop.~\ref{prop:ga
 CNN reaches \val{cr_em_file_seg} segment accuracy with file-wise folds (pooled over tested
 segments; the mean over folds, the unit of their \texttt{results.py}, is
 \val{cr_em_file_foldmean}) against \val{em_faith_seg_ms} with subject-level folds and the
-same selection rule (the submitted runs, two seeds), a gain of \val{cr_em_gain_pts}
+same selection rule (two seeds), a gain of \val{cr_em_gain_pts}
 points, or \val{cr_em_gap_share} of the distance from subject-level folds to the published
 98.7\%. A matched rerun with subject-level folds and the new implementation was stopped
 after \val{cr_em_partial_nfolds} of its 10 folds, when the shared GPU was needed for other
 work; its fold accuracies (\val{cr_em_partial_accs}) are in line with the
-submitted runs. Under file-wise folds its accuracy is
+subject-level runs above. Under file-wise folds its accuracy is
 \val{cr_em_file_acc_in} on segments whose subject is in training and
-\val{cr_em_file_acc_out} on the rest. The new runs use a grouped-convolution
+\val{cr_em_file_acc_out} on the rest. The file-wise runs use a grouped-convolution
 implementation of the same network (eighteen branches as one grouped convolution, weights
 initialized by copying an exp12 network built under the same seed; maximum output
 difference $4\times10^{-8}$ on random input).
@@ -290,7 +290,7 @@ gait tasks (original runs) and 100 for EEG and voice (added after review, same c
 The unrestricted test calls every leaked score significant. The restricted test is not
 significant on either gait task (on gaitpdb the null, \val{perm_pdb_re_null}, exceeds the
 observed \val{perm_pdb_obs}), in agreement with $\Lambda$. On voice it is borderline
-($p=\val{cr_perm_voice_re_pfrac}$ with the 5-fold record-wise CV of the submitted code;
+($p=\val{cr_perm_voice_re_pfrac}$ with 5-fold record-wise CV, as in Table~\ref{tab:perm};
 with the 3-fold CV that every other voice analysis uses, \val{cr_perm_voice3_obs} against a
 null of \val{cr_perm_voice3_re_null}, $p=\val{cr_perm_voice3_re_p}$) while the interval for
 $\Lambda$ crosses zero. On EEG it is

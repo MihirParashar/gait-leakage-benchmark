@@ -333,7 +333,7 @@ $\tilde\rho\kappa$) that any within-subject forecaster must beat.
 \caption{Accuracy under record-wise, subject-wise, and LOSO protocols, by model and task.
 Error bars are 95\% intervals across folds and repeats; the dashed line is the
 majority-class baseline. The record-wise minus subject-wise difference is the leakage
-gap.}
+gap. On gaitpdb, LOSO was run for logistic regression and RF only.}
 \label{fig:gap}
 \end{figure*}
 
@@ -420,12 +420,13 @@ $\Lambda$: interval above $0$. Window-level; Id-only and Best rec.\ in \%.}
 
 Record-wise CV is optimistic for every model and task (Figure~\ref{fig:gap};
 \tabx{tab:leakage}{A1}). On gaitndd four-class the RF reaches \val{ndd_rf_record}
-record-wise but \val{ndd_rf_subject} subject-wise and \val{ndd_rf_loso} under LOSO; on
-gaitpdb the best model falls from \val{pdb_best_record} to \val{pdb_best_loso}. The RF's
+record-wise but \val{ndd_rf_subject} subject-wise (window-level) and \val{ndd_rf_loso} under LOSO
+(subject vote); on gaitpdb the RF, the best model under LOSO, falls from
+\val{pdb_best_record} record-wise to \val{pdb_best_loso} under LOSO. The RF's
 \val{gap_ndd4_rf}-point gaitndd gap has corrected $p=\val{p_ndd4_rf}$; the smallest gap,
 \val{gap_nddcd_logreg} points (logistic regression, gaitndd control-vs-disease), has
 corrected $p=\val{p_nddcd_logreg}$ although its naive $p$ is $\val{pnaive_nddcd_logreg}$.
-The leakage-free references are modest: LOSO RF accuracy is \val{boot_ndd4_rf} on gaitndd
+The leakage-free references are modest: LOSO RF accuracy (subject vote) is \val{boot_ndd4_rf} on gaitndd
 four-class (95\% subject bootstrap \val{bootci_ndd4_rf}) and \val{boot_pdb_rf} on gaitpdb
 (\val{bootci_pdb_rf}) against a \val{maj_pdb} baseline.
 
@@ -439,7 +440,7 @@ Under a record-wise split we train a probe to predict \emph{which subject} a win
 from and output that subject's modal training label (Algorithm~\ref{alg:audit}).
 Table~\ref{tab:oracle} and Figure~\ref{fig:idonly} report it, window-level. On gaitpdb it
 attains \val{idonly_pdb}, matching the best record-wise model trained on the diagnosis
-(\val{bestrec_pdb}), while the best subject-disjoint model reaches \val{besthon_pdb}
+(\val{bestrec_pdb}), while the best subject-disjoint model reaches \val{besthon_pdb} (window-level)
 against a \val{maj_pdb} baseline. On gaitndd four-class it attains \val{idonly_ndd4},
 above every disease-trained model's record-wise score (best \val{bestrec_ndd4}). On
 voice it reaches \val{idonly_voice}, but its interval for $\Lambda$ crosses zero and its
@@ -532,8 +533,7 @@ Three gaitpdb papers that state subject-disjoint splits report results above our
 baseline of \val{pdb_best_loso} (\citealp{elmaachi2020convnet}, 98.7\%;
 \citealp{afzal2025crisp}, 98.3\%; \citealp{choi2026subjectwise}, AUC 0.94;
 \tabx{tab:lit}{A3}), which identity leakage under a subject-disjoint split cannot
-explain. The code of \citet{elmaachi2020convnet} is public; an earlier version of this paper
-said it was unavailable, which was wrong. We read the released training and fold-construction code
+explain. The code of \citet{elmaachi2020convnet} is public. We read the released training and fold-construction code
 and reimplemented its two relevant choices inside our reimplementation of their
 architecture and schedule (\appx{app:elmaachi}{F}, \tabx{tab:elmaachi}{A6}).
 
@@ -558,8 +558,8 @@ Identity-only, record-wise$^\ast$ & \val{em_idonly_tab} \\
 \normalsize
 \caption{Reimplementing \citet{elmaachi2020convnet} on gaitpdb (segment accuracy, \%).
 ``Selection'': the checkpoint is chosen on the reported fold, as in the released code.
-Rows marked $^\ast$ are the submitted runs; the file-wise row is a new run that differs
-from the first $^\ast$ row only in fold construction. Identity-only rows use no labels.
+Rows marked $^\ast$ use subject-level folds; the file-wise row uses the released code's
+folds and differs from the first $^\ast$ row only in fold construction. Identity-only rows use no labels.
 Mean $\pm$ s.d.\ over seeds where more than one seed was run.}
 \label{tab:emmain}
 \end{table}

@@ -388,8 +388,8 @@ def write_tables(R, EM):
     L = ["\\begin{table*}[t]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{4pt}",
          "\\caption{\\textbf{Permutation tests of \\citet{chaibubneto2019}} under the record-wise "
          "protocol (RF, 5-fold). The unrestricted null shuffles labels across windows; the "
-         "restricted null permutes the diagnosis among subjects. Gait: 200 permutations (submitted "
-         "runs); voice and EEG: 100 permutations with the same code. Accuracies are record-wise, "
+         "restricted null permutes the diagnosis among subjects. Gait: 200 permutations; "
+         "voice and EEG: 100 permutations with the same code. Accuracies are record-wise, "
          "window-level (\\%). The restricted test and $\\Lambda$ agree on gait; on voice the test is "
          "borderline and the $\\Lambda$ interval crosses zero; they disagree on EEG, where the test is significant and $\\Lambda>0$ (Appendix~\\ref{app:perm}).}",
          "\\label{tab:perm}",
@@ -426,8 +426,8 @@ def write_tables(R, EM):
     devs = sorted({names[d] for _, v in file_runs + subj_runs
                    for d in v.get("device", "cpu").split("+")}) or ["CPU"]
     L = ["\\begin{table*}[t]", "\\centering", "\\small",
-         "\\caption{Reimplementing \\citet{elmaachi2020convnet} on gaitpdb. Upper block: the "
-         "submitted runs (GPU), subject-level folds. Lower block: new runs with the two choices "
+         "\\caption{Reimplementing \\citet{elmaachi2020convnet} on gaitpdb. Upper block: "
+         "subject-level folds (GPU). Lower block: runs with the two choices "
          "of the released code (folds over walk files; checkpoint selection on the held-out "
          f"fold), grouped-convolution implementation ({' and '.join(devs)}). Mean $\\pm$ s.d.\\ "
          "over seeds where more than one seed was run. Segment accuracy is pooled over tested "
