@@ -1,7 +1,7 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Reimplementing \citet{elmaachi2020convnet} on gaitpdb. Upper block: subject-level folds (GPU). Lower block: runs with the two choices of the released code (folds over walk files; checkpoint selection on the held-out fold), grouped-convolution implementation (CPU and GPU). Mean $\pm$ s.d.\ over seeds where more than one seed was run. Segment accuracy is pooled over tested segments; for file-wise folds, six never-held-out files are not tested.}
+\caption{Reimplementing \citet{elmaachi2020convnet} on gaitpdb. Upper block: our first runs (GPU, one network per branch): subject-level folds and record-wise segments. Middle block: runs with the two choices of the released code (folds over walk files; checkpoint selection on the held-out fold), grouped-convolution implementation (CPU and GPU). Lower block: the identity-only classifier, which trains on no diagnosis labels. Mean $\pm$ s.d.\ over seeds where more than one seed was run. Segment accuracy is pooled over tested segments; for file-wise folds, six never-held-out files are not tested.}
 \label{tab:elmaachi}
 \begin{tabular}{lccc}
 \toprule
@@ -14,8 +14,8 @@ El Maachi et al., as reported & 98.7 & n/a & n/a \\
 \midrule
 \;\;file-wise folds, selection on held-out fold & 88.3 & 89.6 & 1 \\
 \midrule
-identity-only (no labels), file-wise folds & 84.4 & n/a & 1 \\
-identity-only (no labels), record-wise & 98.9 & n/a & 1 \\
+identity-only (no diagnosis labels), file-wise folds & 84.4 & n/a & 1 \\
+identity-only (no diagnosis labels), record-wise & 98.9 & n/a & 1 \\
 \bottomrule
 \end{tabular}
 \end{table*}

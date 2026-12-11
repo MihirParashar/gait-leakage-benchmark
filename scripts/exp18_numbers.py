@@ -384,13 +384,13 @@ def write_tables(R, EM):
                          d["restricted"]["p_value"], d["n_perm"]))
 
     def fp(p, n):
-        return f"$<${1/(n+1):.3f}".replace("0.", ".") if p <= 1.0 / (n + 1) + 1e-12 else f"{p:.3f}"
+        return f"$<${1/(n+1):.3f}" if p <= 1.0 / (n + 1) + 1e-12 else f"{p:.3f}"
     L = ["\\begin{table*}[t]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{4pt}",
          "\\caption{\\textbf{Permutation tests of \\citet{chaibubneto2019}} under the record-wise "
          "protocol (RF, 5-fold). The unrestricted null shuffles labels across windows; the "
          "restricted null permutes the diagnosis among subjects. Gait: 200 permutations; "
          "voice and EEG: 100 permutations with the same code. Accuracies are record-wise, "
-         "window-level (\\%). The restricted test and $\\Lambda$ agree on gait; on voice the test is "
+         "window-level (\\%); Observed is the score of the permutation run itself (one 5-fold run), so it can differ slightly from Table~\\ref{tab:leakage}. The restricted test and $\\Lambda$ agree on gait; on voice the test is "
          "borderline and the $\\Lambda$ interval crosses zero; they disagree on EEG, where the test is significant and $\\Lambda>0$ (Appendix~\\ref{app:perm}).}",
          "\\label{tab:perm}",
          "\\begin{tabular}{lcccccc}", "\\toprule",
@@ -426,10 +426,10 @@ def write_tables(R, EM):
     devs = sorted({names[d] for _, v in file_runs + subj_runs
                    for d in v.get("device", "cpu").split("+")}) or ["CPU"]
     L = ["\\begin{table*}[t]", "\\centering", "\\small",
-         "\\caption{Reimplementing \\citet{elmaachi2020convnet} on gaitpdb. Upper block: "
-         "subject-level folds (GPU). Lower block: runs with the two choices "
+         "\\caption{Reimplementing \\citet{elmaachi2020convnet} on gaitpdb. Upper block: our first "
+         "runs (GPU, one network per branch): subject-level folds and record-wise segments. Middle block: runs with the two choices "
          "of the released code (folds over walk files; checkpoint selection on the held-out "
-         f"fold), grouped-convolution implementation ({' and '.join(devs)}). Mean $\\pm$ s.d.\\ "
+         f"fold), grouped-convolution implementation ({' and '.join(devs)}). Lower block: the identity-only classifier, which trains on no diagnosis labels. Mean $\\pm$ s.d.\\ "
          "over seeds where more than one seed was run. Segment accuracy is pooled over tested "
          "segments; for file-wise folds, six never-held-out files are not tested.}",
          "\\label{tab:elmaachi}",
@@ -448,8 +448,8 @@ def write_tables(R, EM):
          "\\midrule"]
     idf = EM.get("identity_file_folds", {}).get("seed0")
     if idf:
-        L.append(f"identity-only (no labels), file-wise folds & {100*idf['idonly_acc_all_tested']:.1f} & n/a & 1 \\\\")
-    L.append(f"identity-only (no labels), record-wise & {100*e12.get('identity_only', {}).get('identity_only_acc', float('nan')):.1f} & n/a & 1 \\\\")
+        L.append(f"identity-only (no diagnosis labels), file-wise folds & {100*idf['idonly_acc_all_tested']:.1f} & n/a & 1 \\\\")
+    L.append(f"identity-only (no diagnosis labels), record-wise & {100*e12.get('identity_only', {}).get('identity_only_acc', float('nan')):.1f} & n/a & 1 \\\\")
     L += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
     open(os.path.join(TABDIR, "table10elmaachi.tex"), "w").write("\n".join(L) + "\n")
     for name, lab in (("table13probes", "tab:probes"), ("table16boot", "tab:boot"),

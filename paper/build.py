@@ -102,10 +102,38 @@ def report(log, name):
         pass
 
 
+
+def normalize_numbers():
+    """Typeset generated numbers consistently: a real minus sign instead of a hyphen,
+    a leading zero on decimals (0.055, not .055), and thousands separators (10,299).
+    Idempotent; runs on the macro files and the generated tables before compiling."""
+    def fix_minus(s):
+        return re.sub(r"(?<![\w}^_{\\-])-(?=\d|\.\d)", r"\\ensuremath{-}", s)
+    def fix_value(v):
+        v = re.sub(r"(?<![\d])\.(?=\d)", "0.", v)
+        v = re.sub(r"(?<![\d.,{^])(\d{5,})(?![\d.])", lambda m: f"{int(m.group(1)):,}", v)
+        return fix_minus(v)
+    for name in ("numbers.tex", "numbers_cr.tex"):
+        path = os.path.join(SRC, name)
+        if not os.path.exists(path):
+            continue
+        t = open(path, encoding="utf-8").read()
+        t = re.sub(r"(\\@namedef\{val@[^}]+\}\{)(.*)\}$",
+                   lambda m: m.group(1) + fix_value(m.group(2)) + "}", t, flags=re.M)
+        open(path, "w", encoding="utf-8", newline="").write(t)
+    tdir = os.path.join(SRC, "tables")
+    for name in os.listdir(tdir):
+        path = os.path.join(tdir, name)
+        t = open(path, encoding="utf-8").read()
+        t2 = re.sub(r"(?<=[\s&\[(])-(?=\d|\.\d)", r"\\ensuremath{-}", t)
+        if t2 != t:
+            open(path, "w", encoding="utf-8", newline="").write(t2)
+
 def main():
     if "--no-numbers" not in sys.argv:
         rc, out = run([sys.executable, os.path.join(ROOT, "scripts", "exp18_numbers.py")], ROOT)
         print(out.strip())
+    normalize_numbers()
     proc = make_tex("proc")
     ext = make_tex("ext")
     bproc = os.path.join(HERE, "build_proc")

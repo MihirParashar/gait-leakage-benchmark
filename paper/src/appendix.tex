@@ -112,7 +112,7 @@ name.
 \SI{5}{\second}, 50\% overlap; identical for every protocol. Per channel: mean, standard
 deviation, coefficient of variation, median, interquartile range, range, skewness,
 kurtosis and lag-1 autocorrelation, with left/right asymmetry indices for stride, swing
-and stance; for gaitpdb also the dominant gait-band frequency, its spectral power share
+and stance (gaitndd) and for total foot force (gaitpdb); for gaitpdb also the dominant gait-band frequency, its spectral power share
 and a stride-regularity index from each total-force channel. This gives \val{nfeat_ndd}
 features for gaitndd and \val{nfeat_pdb} for gaitpdb.
 \paragraph{Metrics.} Accuracy, macro-$F_1$ and one-vs-rest macro AUC. Window-level
@@ -122,8 +122,8 @@ metrics are means with 95\% normal intervals across folds and repeats (5-fold CV
 measure closed-set re-identification under a window split stratified on subject (each
 subject in train and test, as in the leaky protocol), overall and within each class.
 \paragraph{Compute.} Everything except the 1D-CNN (Appendix~\ref{app:cnn}) and the El
-Maachi reimplementation (Appendix~\ref{app:elmaachi}) runs on a desktop CPU. The original
-CNN runs used one RTX 2060; of the ten folds of the file-wise run of
+Maachi reimplementation (Appendix~\ref{app:elmaachi}) runs on a desktop CPU. The other
+CNN runs (Table~\ref{tab:elmaachi}, upper block) used one RTX 2060; of the ten folds of the file-wise run of
 Appendix~\ref{app:elmaachi}, two were trained on a CPU and eight on the same RTX 2060.
 
 \input{tables/table2reid.tex}
@@ -185,7 +185,7 @@ held-out fold} (early stopping monitors the reported fold); \textbf{inner valida
 (early stopping monitors whole subjects held out from the training fold);
 \textbf{record-wise} (segments split ignoring subject).
 
-\paragraph{What the released code does.} After the review period we read the official
+\paragraph{What the released code does.} We read the official
 repository's \texttt{train.py}, \texttt{data\_utils.py}, \texttt{algo.py} and
 \texttt{results.py} as text, without running them. Two choices matter. (a) \emph{Folds
 over walk files.} \texttt{Data} collects every walk file, splits the list into control
@@ -209,7 +209,7 @@ statistics (mean, standard deviation, minimum and maximum of each channel) re-id
 those segments at \val{cr_em_reid_in}, and the identity-only classifier is right on
 \val{cr_em_io_in} of them and on \val{cr_em_io_out} of the segments whose subject is not
 in training (\val{cr_em_io_all} overall, \val{cr_em_io_range} across shuffles). On the
-in-training segments alone $\Lambda=\val{cr_em_lam_in}$ against their \val{cr_em_maj_in}
+in-training segments alone, $\Lambda=\val{cr_em_lam_in}$ against their \val{cr_em_maj_in}
 majority rate; a $\Lambda$ that pools segments whose subject is absent from training (and
 for which the lookup $m$ is undefined) is not the quantity of Prop.~\ref{prop:gap}. The
 CNN reaches \val{cr_em_file_seg} segment accuracy with file-wise folds (pooled over tested
@@ -217,18 +217,18 @@ segments; the mean over folds, the unit of their \texttt{results.py}, is
 \val{cr_em_file_foldmean}) against \val{em_faith_seg_ms} with subject-level folds and the
 same selection rule (two seeds), a gain of \val{cr_em_gain_pts}
 points, or \val{cr_em_gap_share} of the distance from subject-level folds to the published
-98.7\%. A matched rerun with subject-level folds and the new implementation was stopped
+98.7\%. A matched rerun with subject-level folds and the grouped-convolution implementation was stopped
 after \val{cr_em_partial_nfolds} of its 10 folds, when the shared GPU was needed for other
 work; its fold accuracies (\val{cr_em_partial_accs}) are in line with the
-subject-level runs above. Under file-wise folds its accuracy is
+subject-level runs above. Under file-wise folds, the CNN's accuracy is
 \val{cr_em_file_acc_in} on segments whose subject is in training and
 \val{cr_em_file_acc_out} on the rest. The file-wise runs use a grouped-convolution
 implementation of the same network (eighteen branches as one grouped convolution, weights
-initialized by copying an exp12 network built under the same seed; maximum output
+initialized by copying a network of the first implementation built under the same seed; maximum output
 difference $4\times10^{-8}$ on random input).
 
 \section{Collection site as a grouping variable}\label{app:site}
-gaitpdb pools three studies (Ga, $n=47$ subjects; Ju, $n=54$; Si, $n=64$), identifiable
+gaitpdb pools three studies, named Ga, Ju and Si in PhysioNet (Ga, $n=47$ subjects; Ju, $n=54$; Si, $n=64$), identifiable
 from the record name.
 
 \paragraph{As an identity channel.} With $s=$ site the audit gives
@@ -248,7 +248,7 @@ many. The penalty is positive (the held-out site is harder) in
 \input{tables/table12site.tex}
 
 \section{The controlled $\kappa$ sweep}\label{app:kappa}
-For each $q'\in\{0, 0.1,\dots,1\}$ we relabel every window independently, keeping its
+For each $q'\in\{0, 0.1,\dots,1\}$, we relabel every window independently, keeping its
 subject's label with probability $q'$ and otherwise drawing a label uniformly, and repeat
 three times, giving \val{ks_ndd_npts} points per dataset. Features are never modified, so
 $\tilde\rho$ is constant ($\val{ks_ndd_rho}$ on gaitndd, $\val{ks_pdb_rho}$ on gaitpdb).
@@ -285,7 +285,7 @@ only the association between signal and diagnosis is destroyed.
 \end{itemize}
 The one-sided $p$ is the share of null accuracies at or above the observed accuracy, with
 the $+1$ correction. Table~\ref{tab:perm} reports both nulls: 200 permutations for the
-gait tasks (original runs) and 100 for EEG and voice (added after review, same code).
+gait tasks and 100 for EEG and voice (same code).
 
 The unrestricted test calls every leaked score significant. The restricted test is not
 significant on either gait task (on gaitpdb the null, \val{perm_pdb_re_null}, exceeds the
@@ -370,7 +370,7 @@ subject-wise accuracy (blue) is flat or declines.}
 \section{Sensor requirements of leakage-free screening}\label{app:frugal}
 Table~\ref{tab:frugal} and Figure~\ref{fig:frugal} show subject-wise PD-vs-control
 accuracy as the gaitpdb sensor set shrinks. A four-sensor layout (two per foot) matches
-the full array (\val{frug_four} vs.\ \val{frug_all}). With two sensors accuracy falls to
+the full array (\val{frug_four} vs.\ \val{frug_all}). With two sensors, accuracy falls to
 \val{frug_two}, and with a single forefoot sensor to \val{frug_one}, near the
 \val{maj_pdb} majority rate.
 
@@ -400,10 +400,10 @@ resample (Table~\ref{tab:boot}), so the interval includes the probe selection.
 \input{tables/table13probes.tex}
 \input{tables/table16boot.tex}
 
-\paragraph{Error decomposition.} At $\kappa=1$ every test record carries its subject's
+\paragraph{Error decomposition.} At $\kappa=1$, every test record carries its subject's
 modal label, so the identity-only classifier is right on every correctly re-identified
 record and on a share $q$ of the misidentified ones: its accuracy is exactly
-$\rho+(1-\rho)q$ with $\rho$ pooled over records. Table~\ref{tab:decomp} reports $q$; it
+$\rho+(1-\rho)q$ with $\rho$ pooled over records. Table~\ref{tab:decomp} reports $q$; on EEG and voice it
 sits near the majority rate, which is what a misidentification to a random other subject
 would give. This explains why the classifier exceeds $\tilde\rho\kappa$ by 9 to 11 points
 on EEG and voice but not on gait, where $\rho\approx1$.

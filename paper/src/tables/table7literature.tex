@@ -2,7 +2,7 @@
 \setlength{\tabcolsep}{5pt}
 \centering
 \small
-\caption{\textbf{Auditing reported results.} For each paper we verified the reported accuracy and the sentence describing the split. ``Not stated'' means we found no statement of subject-disjoint splitting; it is not a claim that the paper leaked. The comparison rows are ours: on gaitndd, a disease-blind identity-only classifier reaches \val{idonly_ndd4} on the 4-class task, so any 4-class number at or below that, reported without a subject-disjoint protocol, cannot be distinguished from identity leakage. On gaitpdb the three papers we found \emph{do} state subject-disjoint splits, and their results exceed our subject-disjoint baselines. For El Maachi et al., whose code is public, folds formed over walk files and checkpoint selection on the reported fold explain part of the difference (Appendix~\ref{app:elmaachi}).}
+\caption{\textbf{Auditing reported results.} For each paper we verified the reported accuracy and the sentence describing the split. ``Not stated'' means we found no statement of subject-disjoint splitting; it is not a claim that the paper leaked. The comparison rows are ours: on gaitndd, a disease-blind identity-only classifier reaches \val{idonly_ndd4} on the 4-class task, so any 4-class number at or below that, reported without a subject-disjoint protocol, cannot be distinguished from identity leakage. On gaitpdb, the three papers we found \emph{do} state subject-disjoint splits, and their results exceed our subject-disjoint baselines. For El Maachi et al., whose code is public, folds formed over walk files and checkpoint selection on the reported fold explain part of the difference (Appendix~\ref{app:elmaachi}).}
 \label{tab:lit}
 \begin{tabular}{lllcc}
 \toprule
@@ -10,15 +10,15 @@ Study & Data & Task & Reported (\%) & Subj.-disjoint stated? \\
 \midrule
 \citet{nguyen2020entropy} & gaitndd & 4-class & 99.7 & Not stated \\
 \citet{erdas2024qr} & gaitndd & 4-class & 84.7 & Not stated \\
-\citet{elmaachi2020convnet} & gaitpdb & PD vs.\ HC & 98.7 & \textbf{Yes} \\
-\citet{afzal2025crisp} & gaitpdb & PD vs.\ HC & 98.3 & \textbf{Yes} \\
-\citet{choi2026subjectwise} & gaitpdb & PD vs.\ HC & AUC .94 & \textbf{Yes} \\
+\citet{elmaachi2020convnet} & gaitpdb & PD vs.\ control & 98.7 & \textbf{Yes} \\
+\citet{afzal2025crisp} & gaitpdb & PD vs.\ control & 98.3 & \textbf{Yes} \\
+\citet{choi2026subjectwise} & gaitpdb & PD vs.\ control & AUC 0.94 & \textbf{Yes} \\
 \midrule
 \multicolumn{5}{l}{\emph{This work, same datasets:}} \\
-\;\;identity-only (no labels) & gaitndd & 4-class & \val{idonly_ndd4} & n/a (record-wise) \\
-\;\;identity-only (no labels) & gaitpdb & PD vs.\ HC & \val{idonly_pdb} & n/a (record-wise) \\
+\;\;identity-only (no diagnosis labels) & gaitndd & 4-class & \val{idonly_ndd4} & n/a (record-wise) \\
+\;\;identity-only (no diagnosis labels) & gaitpdb & PD vs.\ control & \val{idonly_pdb} & n/a (record-wise) \\
 \;\;LOSO baseline & gaitndd & 4-class & \val{boot_ndd4_rf} & \textbf{Yes} \\
-\;\;LOSO baseline & gaitpdb & PD vs.\ HC & \val{pdb_best_loso} & \textbf{Yes} \\
+\;\;LOSO baseline & gaitpdb & PD vs.\ control & \val{pdb_best_loso} & \textbf{Yes} \\
 \bottomrule
 \end{tabular}
 \end{table*}

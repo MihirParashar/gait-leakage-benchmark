@@ -2,14 +2,14 @@
 \setlength{\tabcolsep}{5pt}
 \centering
 \small
-\caption{The audit across five datasets and four sensing modalities. Identity is highly recoverable in every one, since subjects are separable from a single window even within a diagnostic class, yet the leakage gap (record-wise $-$ subject-disjoint accuracy) is large only where identity determines the label ($\kappa=1$). The ordering matches the $\tilde\rho\kappa$ bound of Prop.~\ref{prop:gap}: gait, voice and EEG ($\kappa=1$) inflate strongly, HAR ($\kappa=\val{kappa_har}$) barely at all, despite HAR subjects being as identifiable as anyone's. \textbf{UCI EEG (bold) is an out-of-sample test}: $\kappa=1$ and $\rho\gg$ chance were both known from the dataset's structure before any model was trained, so Prop.~\ref{prop:gap} predicted a large gap, and a small one would have falsified it. The features are the same generic per-channel statistics used for gait, not tuned to EEG. Re-ID and ILI are both minima over label classes.}
+\caption{The audit across five datasets and four sensing modalities. Identity is highly recoverable in every one, since subjects are separable from a single window even within a diagnostic class, yet the leakage gap (record-wise $-$ subject-disjoint accuracy) is large only where identity determines the label ($\kappa=1$). The ordering matches the $\tilde\rho\kappa$ bound of Prop.~\ref{prop:gap}: gait, voice and EEG ($\kappa=1$) inflate strongly, HAR ($\kappa=\val{kappa_har}$) barely at all, despite HAR subjects being as identifiable as anyone's. \textbf{UCI EEG (bold) is an out-of-sample test}: $\kappa=1$ and $\rho\gg$ chance were both known from the dataset's structure before any model was trained, so Prop.~\ref{prop:gap} predicted a large gap, and a small one would have falsified it. The features are generic per-channel statistics like those used for gait, not tuned to EEG. Leak.\ gap is the largest record-wise minus subject-disjoint gap over the five models; VGRF is vertical ground reaction force. Re-ID and ILI are both minima over label classes.}
 \label{tab:crossdomain}
 \begin{tabular}{llccccc}
 \toprule
 Dataset & Modality & $\kappa$ & Subj.\ label & Min within-cls re-ID & ILI & Leak.\ gap \\
 \midrule
-gaitndd & force (stride) & 1.00 & yes & 95.7\% & 0.95 & 29.0 pts \\
-gaitpdb & force (VGRF) & 1.00 & yes & 100.0\% & 1.00 & 25.9 pts \\
+gaitndd & force (stride) & 1.00 & yes & 95.0\% & 0.95 & 29.0 pts \\
+gaitpdb & force (VGRF) & 1.00 & yes & 99.8\% & 1.00 & 25.9 pts \\
 PD voice & phonation & 1.00 & yes & 83.7\% & 0.83 & 10.3 pts \\
 \textbf{UCI EEG} & \textbf{EEG (64ch)} & \textbf{1.00} & \textbf{yes} & \textbf{86.9\%} & \textbf{0.87} & \textbf{17.8 pts} \\
 UCI-HAR & IMU (phone) & 0.20 & no & 80.2\% & 0.80 & 5.6 pts \\

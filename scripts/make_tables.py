@@ -5,7 +5,7 @@ import os, json
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 RES = os.path.join(ROOT, "results")
-PAPER = os.path.join(ROOT, "paper", "src")
+PAPER = os.path.join(ROOT, "paper")
 TAB = os.path.join(PAPER, "tables")
 os.makedirs(TAB, exist_ok=True)
 
@@ -300,7 +300,7 @@ def build_stats_numbers(exp10):
         if p < 0.001:
             mant, exp = f"{p:.0e}".split("e")
             return f"{mant}\\times 10^{{{int(exp)}}}"
-        return f"{p:.3f}".replace("0.", ".")
+        return f"{p:.3f}"
 
     for tag, ms in exp10.items():
         s = short.get(tag, tag)
